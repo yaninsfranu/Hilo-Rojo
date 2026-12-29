@@ -12,6 +12,8 @@ import {
   X,
 } from 'lucide-react';
 import {
+  ACCENT_PALETTES,
+  AccentPaletteId,
   AVATAR_TONES,
   BoardNote,
   CHARACTER_ROLES,
@@ -30,6 +32,7 @@ import { AvatarPlate } from './AvatarPlate';
 interface ThreadWebViewProps {
   story: Story;
   theme: ThemeMode;
+  accent: AccentPaletteId;
   highlightedPlotId: string | null;
   onHighlightPlotChange: (plotId: string | null) => void;
   onUpdateStory: (updater: (prev: Story) => Story) => void;
@@ -83,11 +86,16 @@ function colorMarkerId(hex: string): string {
 export function ThreadWebView({
   story,
   theme,
+  accent,
   highlightedPlotId,
   onHighlightPlotChange,
   onUpdateStory,
   onOpenCharacterDossier,
 }: ThreadWebViewProps) {
+  const palette =
+    ACCENT_PALETTES.find((p) => p.id === accent) ?? ACCENT_PALETTES[0];
+  const activeAccentHex =
+    theme === 'dark' ? palette.swatchDark : palette.swatchLight;
   const boardRef = useRef<HTMLDivElement>(null);
   const connLabelInputRef = useRef<HTMLInputElement>(null);
 
@@ -613,13 +621,13 @@ export function ThreadWebView({
       </datalist>
 
       {/* Simple, Orderly Toolbar */}
-      <div className="border-b border-[#CFC6B4] bg-[#FFFFFF] dark:border-[#474036] dark:bg-[#231F1B]">
+      <div className="border-b border-line bg-surface">
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => setNewCharOpen(true)}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1E5B42] px-3 py-1.5 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#154531] dark:bg-[#7CD0A1] dark:text-[#0E2016] dark:hover:bg-[#98DDB6]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-accent px-3 py-1.5 text-xs font-medium text-accent-on transition-colors hover:bg-accent-hover"
             >
               <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
               Añadir personaje
@@ -636,8 +644,8 @@ export function ThreadWebView({
               aria-pressed={connectMode}
               className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
                 connectMode
-                  ? 'border-[#1E5B42] bg-[#1E5B42]/12 text-[#133D2B] dark:border-[#7CD0A1] dark:bg-[#7CD0A1]/20 dark:text-[#D1F2DF]'
-                  : 'border-[#C5BBAA] bg-[#FFFFFF] text-[#2E2A24] hover:border-[#1E5B42] hover:text-[#1E5B42] dark:border-[#544B3F] dark:bg-[#2A2520] dark:text-[#EBE4D7] dark:hover:border-[#7CD0A1] dark:hover:text-[#7CD0A1]'
+                  ? 'border-accent bg-accent/12 text-accent-deep   '
+                  : 'border-line-input bg-surface text-ink-control hover:border-accent hover:text-accent     '
               }`}
             >
               <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
@@ -647,7 +655,7 @@ export function ThreadWebView({
             <button
               type="button"
               onClick={handleAddNote}
-              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-[#C5BBAA] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#2E2A24] transition-colors hover:border-[#9E927E] dark:border-[#544B3F] dark:bg-[#2A2520] dark:text-[#EBE4D7] dark:hover:border-[#736757]"
+              className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line-input bg-surface px-3 py-1.5 text-xs font-medium text-ink-control transition-colors hover:border-line-input"
             >
               <StickyNote className="h-3.5 w-3.5" aria-hidden="true" />
               Nota
@@ -660,7 +668,7 @@ export function ThreadWebView({
                 aria-label="Resaltar trama"
                 value={highlightedPlotId ?? ''}
                 onChange={(e) => onHighlightPlotChange(e.target.value || null)}
-                className="max-w-[180px] truncate rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-2.5 py-1.5 text-xs text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                className="max-w-[180px] truncate rounded-lg border border-line-input bg-recessed px-2.5 py-1.5 text-xs text-ink focus:border-accent focus:outline-none"
               >
                 <option value="">Todas las tramas</option>
                 {story.plots.map((p) => (
@@ -675,7 +683,7 @@ export function ThreadWebView({
               type="button"
               onClick={handleAutoArrange}
               title="Ordenar personajes en círculo"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#C5BBAA] px-2.5 py-1.5 text-xs font-medium text-[#2E2A24] transition-colors hover:bg-[#E6E0D3] dark:border-[#544B3F] dark:text-[#EBE4D7] dark:hover:bg-[#332E27]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-line-input px-2.5 py-1.5 text-xs font-medium text-ink-control transition-colors hover:bg-sub"
             >
               <Crosshair className="h-3.5 w-3.5" aria-hidden="true" />
               Ordenar
@@ -685,29 +693,29 @@ export function ThreadWebView({
               type="button"
               onClick={fitBoard}
               title="Centrar vista"
-              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-[#C5BBAA] px-2.5 py-1.5 text-xs font-medium text-[#2E2A24] transition-colors hover:bg-[#E6E0D3] dark:border-[#544B3F] dark:text-[#EBE4D7] dark:hover:bg-[#332E27]"
+              className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-line-input px-2.5 py-1.5 text-xs font-medium text-ink-control transition-colors hover:bg-sub"
             >
               <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
               Centrar
             </button>
 
-            <div className="flex items-center rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] dark:border-[#544B3F] dark:bg-[#161412]">
+            <div className="flex items-center rounded-lg border border-line-input bg-recessed">
               <button
                 type="button"
                 aria-label="Alejar"
                 onClick={() => setZoom((z) => Math.max(0.42, z - 0.12))}
-                className="p-1.5 text-[#524C42] hover:text-[#1B1916] dark:text-[#BEB4A4] dark:hover:text-[#FAF6EE]"
+                className="p-1.5 text-ink-muted hover:text-ink"
               >
                 <Minus className="h-3.5 w-3.5" />
               </button>
-              <span className="font-mono min-w-[40px] text-center text-[11px] tabular-nums text-[#524C42] dark:text-[#BEB4A4]">
+              <span className="font-mono min-w-[40px] text-center text-[11px] tabular-nums text-ink-muted">
                 {Math.round(zoom * 100)}%
               </span>
               <button
                 type="button"
                 aria-label="Acercar"
                 onClick={() => setZoom((z) => Math.min(1.8, z + 0.12))}
-                className="p-1.5 text-[#524C42] hover:text-[#1B1916] dark:text-[#BEB4A4] dark:hover:text-[#FAF6EE]"
+                className="p-1.5 text-ink-muted hover:text-ink"
               >
                 <Plus className="h-3.5 w-3.5" />
               </button>
@@ -717,7 +725,7 @@ export function ThreadWebView({
 
         {/* Dynamic Filter Strip built from the writer's own custom groups & colors */}
         {story.connections.length > 0 && (
-          <div className="border-t border-[#DDD5C6] bg-[#FBF9F4] dark:border-[#3A342C] dark:bg-[#191613]">
+          <div className="border-t border-line-soft bg-recessed dark:bg-[#191613]">
             <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:px-6">
               <div
                 className="flex flex-wrap items-center gap-1"
@@ -729,8 +737,8 @@ export function ThreadWebView({
                   onClick={() => setFilterKey('all')}
                   className={`whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                     filterKey === 'all'
-                      ? 'bg-[#FFFFFF] text-[#1B1916] shadow-xs dark:bg-[#332E27] dark:text-[#FAF6EE]'
-                      : 'text-[#524C42] hover:text-[#1B1916] dark:text-[#BEB4A4] dark:hover:text-[#FAF6EE]'
+                      ? 'bg-surface text-ink shadow-xs  '
+                      : 'text-ink-muted hover:text-ink  '
                   }`}
                 >
                   Todos ({story.connections.length})
@@ -745,8 +753,8 @@ export function ThreadWebView({
                       onClick={() => setFilterKey(`tag:${tag.key}`)}
                       className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${
                         active
-                          ? 'bg-[#FFFFFF] text-[#1B1916] shadow-xs dark:bg-[#332E27] dark:text-[#FAF6EE]'
-                          : 'text-[#524C42] hover:text-[#1B1916] dark:text-[#BEB4A4] dark:hover:text-[#FAF6EE]'
+                          ? 'bg-surface text-ink shadow-xs  '
+                          : 'text-ink-muted hover:text-ink  '
                       }`}
                     >
                       <span
@@ -760,7 +768,7 @@ export function ThreadWebView({
                 })}
 
                 {existingColors.length > 1 && existingTags.length === 0 && (
-                  <div className="ml-1 flex items-center gap-1.5 pl-2 border-l border-[#CFC6B4] dark:border-[#474036]">
+                  <div className="ml-1 flex items-center gap-1.5 pl-2 border-l border-line">
                     {existingColors.map((hex) => {
                       const active = filterKey === `color:${hex}`;
                       return (
@@ -785,7 +793,7 @@ export function ThreadWebView({
                 )}
               </div>
 
-              <p className="hidden text-xs text-[#5B5449] lg:block dark:text-[#B0A695]">
+              <p className="hidden text-xs text-ink-muted lg:block">
                 {connectMode
                   ? 'Pulsa dos personajes para unirlos · Esc para salir'
                   : 'Pulsa cualquier hilo para cambiar su título y color'}
@@ -810,17 +818,17 @@ export function ThreadWebView({
         >
           {story.characters.length === 0 && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
-              <div className="pointer-events-auto max-w-sm rounded-2xl border border-[#CFC6B4] bg-[#FFFFFF] p-7 text-center shadow-sm dark:border-[#474036] dark:bg-[#231F1B]">
-                <h2 className="font-display text-2xl font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+              <div className="pointer-events-auto max-w-sm rounded-2xl border border-line bg-surface p-7 text-center shadow-sm">
+                <h2 className="font-display text-2xl font-semibold text-ink">
                   Tu tablero está vacío
                 </h2>
-                <p className="mt-2 text-sm leading-relaxed text-[#524C42] dark:text-[#BEB4A4]">
+                <p className="mt-2 text-sm leading-relaxed text-ink-muted">
                   Añade tus primeros personajes para colocarlos aquí y unirlos con hilos de tus propios colores y títulos.
                 </p>
                 <button
                   type="button"
                   onClick={() => setNewCharOpen(true)}
-                  className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-[#1E5B42] px-4 py-2 text-sm font-medium text-[#FFFFFF] hover:bg-[#154531] dark:bg-[#7CD0A1] dark:text-[#0E2016]"
+                  className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-on hover:bg-accent-hover"
                 >
                   <UserPlus className="h-4 w-4" />
                   Añadir primer personaje
@@ -965,7 +973,7 @@ export function ThreadWebView({
                     cursorWorld.x
                   } ${cursorWorld.y}`}
                   fill="none"
-                  stroke={theme === 'dark' ? '#7CD0A1' : '#1E5B42'}
+                  stroke={activeAccentHex}
                   strokeWidth={2.5}
                   strokeDasharray="6 4"
                   strokeLinecap="round"
@@ -1031,8 +1039,8 @@ export function ThreadWebView({
                   }}
                   className={`pointer-events-auto absolute max-w-[180px] truncate rounded-md border px-2 py-0.5 text-[11px] font-medium shadow-xs transition-all duration-150 ${
                     isSelected
-                      ? 'z-30 bg-[#FFFFFF] text-[#1B1916] ring-2 ring-[#1B1916]/10 dark:bg-[#2C2721] dark:text-[#FAF6EE] dark:ring-[#FAF6EE]/15'
-                      : 'z-10 border-[#C7BDA9] bg-[#FBF9F4]/95 text-[#2E2A24] hover:border-[#9E927E] dark:border-[#4B4339] dark:bg-[#26221E]/95 dark:text-[#E8E0D1]'
+                      ? 'z-30 bg-surface text-ink ring-2 ring-black/10   dark:ring-white/15'
+                      : 'z-10 border-[#C7BDA9] bg-recessed/95 text-ink-control hover:border-line-input dark:border-[#4B4339] dark:bg-[#26221E]/95 dark:text-[#E8E0D1]'
                   }`}
                 >
                   <span
@@ -1051,10 +1059,10 @@ export function ThreadWebView({
                 selection?.kind === 'note' && selection.id === note.id;
               const toneClass =
                 note.tone === 'sage'
-                  ? 'border-[#9FC2AE] bg-[#E6F1EB] text-[#153D29] dark:border-[#417056] dark:bg-[#1B2E24] dark:text-[#D6F2E2]'
+                  ? 'border-accent-border bg-accent-soft text-[#153D29]  dark:bg-[#1B2E24] dark:text-[#D6F2E2]'
                   : note.tone === 'sand'
                     ? 'border-[#DBC499] bg-[#FCF2DF] text-[#4F340B] dark:border-[#6E552B] dark:bg-[#2E2517] dark:text-[#F7E5C3]'
-                    : 'border-[#CFC6B4] bg-[#FFFDF8] text-[#292620] dark:border-[#4D453A] dark:bg-[#27231E] dark:text-[#F5EFE3]';
+                    : 'border-line bg-[#FFFDF8] text-[#292620] dark:border-[#4D453A]  dark:text-[#F5EFE3]';
 
               return (
                 <div
@@ -1076,7 +1084,7 @@ export function ThreadWebView({
                   }}
                   style={{ left: note.x, top: note.y, width: 200 }}
                   className={`pointer-events-auto absolute z-10 cursor-move rounded-lg border p-3.5 shadow-sm transition-shadow ${toneClass} ${
-                    isSelected ? 'ring-2 ring-[#1E5B42]/35 dark:ring-[#7CD0A1]/45' : ''
+                    isSelected ? 'ring-2 ring-accent/40' : ''
                   }`}
                 >
                   <p className="mb-1 text-[10px] font-medium opacity-65">Nota</p>
@@ -1118,12 +1126,12 @@ export function ThreadWebView({
                     opacity: dimmed ? 0.28 : 1,
                     transition: 'opacity 160ms ease, border-color 160ms ease',
                   }}
-                  className={`pointer-events-auto absolute z-20 rounded-xl border bg-[#FFFFFF] p-3.5 shadow-sm dark:bg-[#27231E] ${
+                  className={`pointer-events-auto absolute z-20 rounded-xl border bg-surface p-3.5 shadow-sm  ${
                     connectMode ? 'cursor-crosshair' : 'cursor-grab active:cursor-grabbing'
                   } ${
                     isSelected || isConnectSource
-                      ? 'border-[#1E5B42] ring-2 ring-[#1E5B42]/20 dark:border-[#7CD0A1] dark:ring-[#7CD0A1]/25'
-                      : 'border-[#C7BDA9] hover:border-[#968A76] dark:border-[#4D453A] dark:hover:border-[#736757]'
+                      ? 'border-accent ring-2 ring-accent/25'
+                      : 'border-line hover:border-line-input'
                   }`}
                 >
                   <button
@@ -1132,9 +1140,9 @@ export function ThreadWebView({
                     title="Arrastra desde aquí para conectar con otro personaje"
                     aria-label={`Conectar hilo desde ${char.name}`}
                     onPointerDown={(e) => handlePinPointerDown(e, char)}
-                    className="group/pin absolute -top-2.5 left-1/2 flex h-6 w-6 -translate-x-1/2 cursor-crosshair items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5B42]"
+                    className="group/pin absolute -top-2.5 left-1/2 flex h-6 w-6 -translate-x-1/2 cursor-crosshair items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                   >
-                    <span className="h-3.5 w-3.5 rounded-full border-2 border-[#FFFFFF] bg-[#1E5B42] shadow-sm transition-transform duration-150 group-hover/pin:scale-125 dark:border-[#27231E] dark:bg-[#7CD0A1]" />
+                    <span className="h-3.5 w-3.5 rounded-full border-2 border-surface bg-accent shadow-sm transition-transform duration-150 group-hover/pin:scale-125" />
                   </button>
 
                   <div className="mt-1 flex items-center gap-3">
@@ -1145,13 +1153,13 @@ export function ThreadWebView({
                       size="md"
                     />
                     <div className="min-w-0 flex-1">
-                      <h3 className="font-display truncate text-[15px] font-semibold leading-snug text-[#1B1916] dark:text-[#FAF6EE]">
+                      <h3 className="font-display truncate text-[15px] font-semibold leading-snug text-ink">
                         {char.name}
                       </h3>
-                      <p className="truncate text-[11px] text-[#524C42] dark:text-[#BEB4A4]">
+                      <p className="truncate text-[11px] text-ink-muted">
                         {char.role}
                       </p>
-                      <p className="font-mono mt-0.5 text-[11px] tabular-nums text-[#645C50] dark:text-[#B0A695]">
+                      <p className="font-mono mt-0.5 text-[11px] tabular-nums text-ink-placeholder">
                         {connCount} {connCount === 1 ? 'hilo' : 'hilos'}
                       </p>
                     </div>
@@ -1166,7 +1174,7 @@ export function ThreadWebView({
         {selection && (
           <aside
             aria-label="Panel de detalles"
-            className="studio-scroll absolute inset-y-0 right-0 z-30 w-full max-w-[350px] overflow-y-auto border-l border-[#CFC6B4] bg-[#FFFFFF] p-5 shadow-lg sm:static sm:shadow-none dark:border-[#474036] dark:bg-[#231F1B]"
+            className="studio-scroll absolute inset-y-0 right-0 z-30 w-full max-w-[350px] overflow-y-auto border-l border-line bg-surface p-5 shadow-lg sm:static sm:shadow-none"
           >
             {selectedChar && (
               <div className="space-y-5">
@@ -1179,10 +1187,10 @@ export function ThreadWebView({
                       size="md"
                     />
                     <div className="min-w-0">
-                      <h2 className="font-display truncate text-lg font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+                      <h2 className="font-display truncate text-lg font-semibold text-ink">
                         {selectedChar.name}
                       </h2>
-                      <p className="text-xs text-[#524C42] dark:text-[#BEB4A4]">
+                      <p className="text-xs text-ink-muted">
                         {selectedChar.role} · {selectedChar.occupation}
                       </p>
                     </div>
@@ -1191,15 +1199,15 @@ export function ThreadWebView({
                     type="button"
                     onClick={() => setSelection(null)}
                     aria-label="Cerrar panel"
-                    className="rounded-md p-1.5 text-[#524C42] hover:bg-[#E6E0D3] dark:text-[#BEB4A4] dark:hover:bg-[#332E27]"
+                    className="rounded-md p-1.5 text-ink-muted hover:bg-sub"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
 
-                <div className="space-y-3 border-t border-[#DDD5C6] pt-4 dark:border-[#3A342C]">
+                <div className="space-y-3 border-t border-line-soft pt-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                    <label className="block text-xs font-medium text-ink-muted">
                       Lo que guarda
                     </label>
                     <textarea
@@ -1217,11 +1225,11 @@ export function ThreadWebView({
                         }))
                       }
                       placeholder="¿Qué pensamiento o secreto guarda este personaje?"
-                      className="mt-1 w-full resize-none rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] p-2.5 text-xs leading-relaxed text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full resize-none rounded-lg border border-line-input bg-recessed p-2.5 text-xs leading-relaxed text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                    <label className="block text-xs font-medium text-ink-muted">
                       Qué busca
                     </label>
                     <textarea
@@ -1239,22 +1247,22 @@ export function ThreadWebView({
                         }))
                       }
                       placeholder="¿Qué desea conseguir en esta historia?"
-                      className="mt-1 w-full resize-none rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] p-2.5 text-xs leading-relaxed text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full resize-none rounded-lg border border-line-input bg-recessed p-2.5 text-xs leading-relaxed text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                 </div>
 
                 {/* Freeform Quick-Connect */}
                 {story.characters.length > 1 && (
-                  <div className="border-t border-[#DDD5C6] pt-4 dark:border-[#3A342C]">
-                    <p className="text-xs font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+                  <div className="border-t border-line-soft pt-4">
+                    <p className="text-xs font-medium text-ink">
                       Crear nuevo hilo
                     </p>
                     <div className="mt-2.5 space-y-2.5">
                       <select
                         value={quickConnTarget}
                         onChange={(e) => setQuickConnTarget(e.target.value)}
-                        className="w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-2.5 py-2 text-xs text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                        className="w-full rounded-lg border border-line-input bg-recessed px-2.5 py-2 text-xs text-ink focus:border-accent focus:outline-none"
                       >
                         <option value="">Conectar con…</option>
                         {story.characters
@@ -1271,7 +1279,7 @@ export function ThreadWebView({
                         value={quickConnLabel}
                         onChange={(e) => setQuickConnLabel(e.target.value)}
                         placeholder="Título del hilo (ej. Promesa de infancia)"
-                        className="w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-2.5 py-2 text-xs text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                        className="w-full rounded-lg border border-line-input bg-recessed px-2.5 py-2 text-xs text-ink focus:border-accent focus:outline-none"
                       />
 
                       <input
@@ -1280,7 +1288,7 @@ export function ThreadWebView({
                         value={quickConnTag}
                         onChange={(e) => setQuickConnTag(e.target.value)}
                         placeholder="Grupo opcional (ej. Vecinos)"
-                        className="w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-2.5 py-2 text-xs text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                        className="w-full rounded-lg border border-line-input bg-recessed px-2.5 py-2 text-xs text-ink focus:border-accent focus:outline-none"
                       />
 
                       <div className="flex flex-wrap items-center gap-1.5">
@@ -1301,7 +1309,7 @@ export function ThreadWebView({
                         ))}
                         <label
                           title="Elegir cualquier color"
-                          className="relative flex h-5 w-5 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-[#C5BBAA] dark:border-[#695E50]"
+                          className="relative flex h-5 w-5 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-line-input"
                           style={{ backgroundColor: quickConnColor }}
                         >
                           <input
@@ -1327,7 +1335,7 @@ export function ThreadWebView({
                           setQuickConnTarget('');
                           setQuickConnLabel('');
                         }}
-                        className="w-full rounded-lg bg-[#1E5B42] px-3 py-2 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#154531] disabled:opacity-40 dark:bg-[#7CD0A1] dark:text-[#0E2016]"
+                        className="w-full rounded-lg bg-accent px-3 py-2 text-xs font-medium text-accent-on transition-colors hover:bg-accent-hover disabled:opacity-40"
                       >
                         Unir con hilo
                       </button>
@@ -1335,8 +1343,8 @@ export function ThreadWebView({
                   </div>
                 )}
 
-                <div className="border-t border-[#DDD5C6] pt-4 dark:border-[#3A342C]">
-                  <p className="text-xs font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+                <div className="border-t border-line-soft pt-4">
+                  <p className="text-xs font-medium text-ink">
                     Conexiones
                   </p>
                   <div className="mt-2 space-y-1.5">
@@ -1360,7 +1368,7 @@ export function ThreadWebView({
                             onClick={() =>
                               setSelection({ kind: 'connection', id: cn.id })
                             }
-                            className="flex w-full items-center justify-between rounded-lg border border-[#DDD5C6] px-3 py-2 text-left text-xs transition-colors hover:border-[#1E5B42] dark:border-[#3A342C] dark:hover:border-[#7CD0A1]"
+                            className="flex w-full items-center justify-between rounded-lg border border-line-soft px-3 py-2 text-left text-xs transition-colors hover:border-accent"
                           >
                             <div className="flex min-w-0 items-center gap-2">
                               <span
@@ -1369,16 +1377,16 @@ export function ThreadWebView({
                                 style={{ backgroundColor: getThreadColor(cn, theme) }}
                               />
                               <div className="min-w-0">
-                                <p className="truncate font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+                                <p className="truncate font-medium text-ink">
                                   {other.name}
                                 </p>
-                                <p className="truncate text-[11px] text-[#524C42] dark:text-[#BEB4A4]">
+                                <p className="truncate text-[11px] text-ink-muted">
                                   {cn.label}
                                   {cn.tag ? ` · ${cn.tag}` : ''}
                                 </p>
                               </div>
                             </div>
-                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-[#645C50]" />
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-placeholder" />
                           </button>
                         );
                       })}
@@ -1387,16 +1395,16 @@ export function ThreadWebView({
                         cn.sourceId === selectedChar.id ||
                         cn.targetId === selectedChar.id
                     ).length === 0 && (
-                      <p className="text-xs text-[#645C50]">Sin hilos todavía.</p>
+                      <p className="text-xs text-ink-placeholder">Sin hilos todavía.</p>
                     )}
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between border-t border-[#DDD5C6] pt-4 dark:border-[#3A342C]">
+                <div className="flex items-center justify-between border-t border-line-soft pt-4">
                   <button
                     type="button"
                     onClick={() => onOpenCharacterDossier(selectedChar.id)}
-                    className="text-xs font-medium text-[#1E5B42] hover:underline dark:text-[#7CD0A1]"
+                    className="text-xs font-medium text-accent hover:underline"
                   >
                     Abrir ficha completa →
                   </button>
@@ -1417,7 +1425,7 @@ export function ThreadWebView({
                       }));
                       setSelection(null);
                     }}
-                    className="inline-flex items-center gap-1 text-xs text-[#645C50] hover:text-[#A23B22] dark:hover:text-[#EC8F75]"
+                    className="inline-flex items-center gap-1 text-xs text-ink-placeholder hover:text-[#A23B22] dark:hover:text-[#EC8F75]"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                     Quitar
@@ -1447,10 +1455,10 @@ export function ThreadWebView({
                 <div className="space-y-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <p className="text-xs text-[#524C42] dark:text-[#BEB4A4]">
+                      <p className="text-xs text-ink-muted">
                         Hilo personalizado
                       </p>
-                      <h2 className="font-display mt-0.5 text-lg font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+                      <h2 className="font-display mt-0.5 text-lg font-semibold text-ink">
                         {src?.name} {selectedConn.directed ? '→' : '↔'} {tgt?.name}
                       </h2>
                     </div>
@@ -1458,15 +1466,15 @@ export function ThreadWebView({
                       type="button"
                       onClick={() => setSelection(null)}
                       aria-label="Cerrar panel"
-                      className="rounded-md p-1.5 text-[#524C42] hover:bg-[#E6E0D3] dark:text-[#BEB4A4] dark:hover:bg-[#332E27]"
+                      className="rounded-md p-1.5 text-ink-muted hover:bg-sub"
                     >
                       <X className="h-4 w-4" />
                     </button>
                   </div>
 
-                  <div className="space-y-4 border-t border-[#DDD5C6] pt-4 dark:border-[#3A342C]">
+                  <div className="space-y-4 border-t border-line-soft pt-4">
                     <div>
-                      <label className="block text-xs font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+                      <label className="block text-xs font-medium text-ink">
                         Título del hilo
                       </label>
                       <input
@@ -1475,17 +1483,17 @@ export function ThreadWebView({
                         value={selectedConn.label}
                         onChange={(e) => updateConn({ label: e.target.value })}
                         placeholder="Escribe tu propio título…"
-                        className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3 py-2 text-sm text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                        className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
                       />
                     </div>
 
                     {/* Custom Color Swatches + Native Color Picker */}
                     <div>
                       <div className="flex items-center justify-between">
-                        <label className="text-xs font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+                        <label className="text-xs font-medium text-ink">
                           Color del hilo
                         </label>
-                        <span className="font-mono text-[11px] uppercase text-[#524C42] dark:text-[#BEB4A4]">
+                        <span className="font-mono text-[11px] uppercase text-ink-muted">
                           {currentColor}
                         </span>
                       </div>
@@ -1503,7 +1511,7 @@ export function ThreadWebView({
                               style={{ backgroundColor: preset.hex }}
                               className={`h-6 w-6 rounded-full transition-transform ${
                                 active
-                                  ? 'scale-115 ring-2 ring-[#1B1916]/60 ring-offset-2 dark:ring-[#FAF6EE]/70 dark:ring-offset-[#231F1B]'
+                                  ? 'scale-115 ring-2 ring-ink/60 ring-offset-2 ring-offset-surface'
                                   : 'opacity-85 hover:scale-105 hover:opacity-100'
                               }`}
                             />
@@ -1512,7 +1520,7 @@ export function ThreadWebView({
 
                         <label
                           title="Elegir otro color libre"
-                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#C5BBAA] bg-[#FBF9F4] px-2.5 py-1 text-[11px] font-medium text-[#2E2A24] transition-colors hover:border-[#1E5B42] dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#EBE4D7]"
+                          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line-input bg-recessed px-2.5 py-1 text-[11px] font-medium text-ink-control transition-colors hover:border-accent"
                         >
                           <span
                             className="h-3 w-3 rounded-full border border-black/15"
@@ -1532,7 +1540,7 @@ export function ThreadWebView({
 
                     {/* Freeform Group/Tag */}
                     <div>
-                      <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                      <label className="block text-xs font-medium text-ink-muted">
                         Grupo o categoría <span className="font-normal">(opcional, para filtrar)</span>
                       </label>
                       <input
@@ -1541,14 +1549,14 @@ export function ThreadWebView({
                         value={selectedConn.tag ?? ''}
                         onChange={(e) => updateConn({ tag: e.target.value })}
                         placeholder="Ej. Familia, Trabajo, Infancia…"
-                        className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3 py-2 text-xs text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                        className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-3 py-2 text-xs text-ink focus:border-accent focus:outline-none"
                       />
                     </div>
 
                     {/* Line Style + Thickness */}
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                        <label className="block text-xs font-medium text-ink-muted">
                           Estilo de línea
                         </label>
                         <select
@@ -1558,7 +1566,7 @@ export function ThreadWebView({
                               lineStyle: e.target.value as ThreadLineStyle,
                             })
                           }
-                          className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-2.5 py-2 text-xs text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                          className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-2.5 py-2 text-xs text-ink focus:border-accent focus:outline-none"
                         >
                           <option value="solid">Línea continua</option>
                           <option value="dashed">Guiones</option>
@@ -1567,7 +1575,7 @@ export function ThreadWebView({
                       </div>
 
                       <div>
-                        <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                        <label className="block text-xs font-medium text-ink-muted">
                           Grosor
                         </label>
                         <select
@@ -1577,7 +1585,7 @@ export function ThreadWebView({
                               intensity: e.target.value as RelationIntensity,
                             })
                           }
-                          className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-2.5 py-2 text-xs text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                          className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-2.5 py-2 text-xs text-ink focus:border-accent focus:outline-none"
                         >
                           <option value="Sutil">Sutil</option>
                           <option value="Fuerte">Normal</option>
@@ -1586,8 +1594,8 @@ export function ThreadWebView({
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between rounded-lg border border-[#DDD5C6] px-3 py-2 text-xs dark:border-[#3A342C]">
-                      <span className="text-[#2E2A24] dark:text-[#EBE4D7]">
+                    <div className="flex items-center justify-between rounded-lg border border-line-soft px-3 py-2 text-xs">
+                      <span className="text-ink-control">
                         Sentido del vínculo
                       </span>
                       <button
@@ -1595,14 +1603,14 @@ export function ThreadWebView({
                         onClick={() =>
                           updateConn({ directed: !selectedConn.directed })
                         }
-                        className="font-medium text-[#1E5B42] hover:underline dark:text-[#7CD0A1]"
+                        className="font-medium text-accent hover:underline"
                       >
                         {selectedConn.directed ? 'En una dirección' : 'Mutuo'}
                       </button>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                      <label className="block text-xs font-medium text-ink-muted">
                         Notas del vínculo
                       </label>
                       <textarea
@@ -1610,12 +1618,12 @@ export function ThreadWebView({
                         value={selectedConn.detail}
                         onChange={(e) => updateConn({ detail: e.target.value })}
                         placeholder="Cuenta cómo se conocieron o qué los une…"
-                        className="mt-1 w-full resize-none rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] p-2.5 text-xs leading-relaxed text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                        className="mt-1 w-full resize-none rounded-lg border border-line-input bg-recessed p-2.5 text-xs leading-relaxed text-ink focus:border-accent focus:outline-none"
                       />
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#DDD5C6] pt-4 dark:border-[#3A342C]">
+                  <div className="flex items-center justify-between border-t border-line-soft pt-4">
                     <button
                       type="button"
                       onClick={() =>
@@ -1624,7 +1632,7 @@ export function ThreadWebView({
                           targetId: selectedConn.sourceId,
                         })
                       }
-                      className="text-xs font-medium text-[#524C42] hover:text-[#1B1916] dark:text-[#BEB4A4] dark:hover:text-[#FAF6EE]"
+                      className="text-xs font-medium text-ink-muted hover:text-ink"
                     >
                       Invertir
                     </button>
@@ -1653,14 +1661,14 @@ export function ThreadWebView({
             {selectedNote && (
               <div className="space-y-4">
                 <div className="flex items-start justify-between">
-                  <h2 className="font-display text-lg font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+                  <h2 className="font-display text-lg font-semibold text-ink">
                     Nota
                   </h2>
                   <button
                     type="button"
                     onClick={() => setSelection(null)}
                     aria-label="Cerrar panel"
-                    className="rounded-md p-1.5 text-[#524C42] hover:bg-[#E6E0D3] dark:text-[#BEB4A4] dark:hover:bg-[#332E27]"
+                    className="rounded-md p-1.5 text-ink-muted hover:bg-sub"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -1680,11 +1688,11 @@ export function ThreadWebView({
                       ),
                     }))
                   }
-                  className="w-full resize-none rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] p-3 text-sm leading-relaxed text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                  className="w-full resize-none rounded-lg border border-line-input bg-recessed p-3 text-sm leading-relaxed text-ink focus:border-accent focus:outline-none"
                 />
 
                 <div>
-                  <p className="text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                  <p className="text-xs font-medium text-ink-muted">
                     Color de nota
                   </p>
                   <div className="mt-2 flex gap-2">
@@ -1710,8 +1718,8 @@ export function ThreadWebView({
                         }
                         className={`rounded-md border px-3 py-1.5 text-xs font-medium ${
                           selectedNote.tone === t.id
-                            ? 'border-[#1E5B42] bg-[#1E5B42]/10 text-[#133D2B] dark:border-[#7CD0A1] dark:text-[#D1F2DF]'
-                            : 'border-[#C5BBAA] text-[#524C42] dark:border-[#544B3F] dark:text-[#BEB4A4]'
+                            ? 'border-accent bg-accent/10 text-accent-deep  '
+                            : 'border-line-input text-ink-muted  '
                         }`}
                       >
                         {t.label}
@@ -1720,7 +1728,7 @@ export function ThreadWebView({
                   </div>
                 </div>
 
-                <div className="border-t border-[#DDD5C6] pt-3 dark:border-[#3A342C]">
+                <div className="border-t border-line-soft pt-3">
                   <button
                     type="button"
                     onClick={() => {
@@ -1746,7 +1754,7 @@ export function ThreadWebView({
       {/* Add Character Modal */}
       {newCharOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#12110F]/45 p-4 backdrop-blur-[2px] dark:bg-black/65"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           onClick={() => setNewCharOpen(false)}
@@ -1754,23 +1762,23 @@ export function ThreadWebView({
           <form
             onSubmit={handleQuickAddCharacter}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-md rounded-2xl border border-[#CFC6B4] bg-[#FFFFFF] p-6 shadow-xl dark:border-[#474036] dark:bg-[#231F1B]"
+            className="w-full max-w-md rounded-2xl border border-line bg-surface p-6 shadow-xl"
           >
             <div className="flex items-start justify-between">
-              <h2 className="font-display text-xl font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+              <h2 className="font-display text-xl font-semibold text-ink">
                 Añadir personaje
               </h2>
               <button
                 type="button"
                 onClick={() => setNewCharOpen(false)}
-                className="rounded-md p-1.5 text-[#524C42] hover:bg-[#E6E0D3] dark:text-[#BEB4A4] dark:hover:bg-[#332E27]"
+                className="rounded-md p-1.5 text-ink-muted hover:bg-sub"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
             <div className="mt-4 space-y-4">
               <div>
-                <label className="block text-xs font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+                <label className="block text-xs font-medium text-ink">
                   Nombre
                 </label>
                 <input
@@ -1780,12 +1788,12 @@ export function ThreadWebView({
                   value={newCharName}
                   onChange={(e) => setNewCharName(e.target.value)}
                   placeholder="Ej. Lucía Navarro"
-                  className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3 py-2 text-sm text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                  className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-xs font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+                  <label className="block text-xs font-medium text-ink">
                     Papel
                   </label>
                   <select
@@ -1793,7 +1801,7 @@ export function ThreadWebView({
                     onChange={(e) =>
                       setNewCharRole(e.target.value as Character['role'])
                     }
-                    className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3 py-2 text-sm text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                    className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
                   >
                     {CHARACTER_ROLES.map((r) => (
                       <option key={r} value={r}>
@@ -1803,7 +1811,7 @@ export function ThreadWebView({
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+                  <label className="block text-xs font-medium text-ink">
                     Oficio
                   </label>
                   <input
@@ -1811,7 +1819,7 @@ export function ThreadWebView({
                     value={newCharOcc}
                     onChange={(e) => setNewCharOcc(e.target.value)}
                     placeholder="Ej. Botánica"
-                    className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3 py-2 text-sm text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                    className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
                   />
                 </div>
               </div>
@@ -1820,13 +1828,13 @@ export function ThreadWebView({
               <button
                 type="button"
                 onClick={() => setNewCharOpen(false)}
-                className="rounded-lg px-4 py-2 text-sm font-medium text-[#524C42] hover:bg-[#E6E0D3] dark:text-[#BEB4A4] dark:hover:bg-[#332E27]"
+                className="rounded-lg px-4 py-2 text-sm font-medium text-ink-muted hover:bg-sub"
               >
                 Cancelar
               </button>
               <button
                 type="submit"
-                className="rounded-lg bg-[#1E5B42] px-4 py-2 text-sm font-medium text-[#FFFFFF] hover:bg-[#154531] dark:bg-[#7CD0A1] dark:text-[#0E2016]"
+                className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-on hover:bg-accent-hover"
               >
                 Añadir al tablero
               </button>

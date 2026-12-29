@@ -1,6 +1,80 @@
-export type AppView = 'inicio' | 'telarana' | 'personajes' | 'tramas' | 'capitulos';
+export type AppView =
+  | 'inicio'
+  | 'telarana'
+  | 'personajes'
+  | 'tramas'
+  | 'capitulos'
+  | 'logros';
 
 export type ThemeMode = 'light' | 'dark';
+
+export type AccentPaletteId =
+  | 'bosque'
+  | 'oceano'
+  | 'terracota'
+  | 'ciruela'
+  | 'ambar'
+  | 'rosa';
+
+export interface AccentPaletteMeta {
+  id: AccentPaletteId;
+  name: string;
+  swatchLight: string;
+  swatchDark: string;
+  bgPreviewLight: string;
+  bgPreviewDark: string;
+}
+
+export const ACCENT_PALETTES: AccentPaletteMeta[] = [
+  {
+    id: 'bosque',
+    name: 'Bosque',
+    swatchLight: '#1D5C43',
+    swatchDark: '#7DD3A6',
+    bgPreviewLight: '#F4F1EA',
+    bgPreviewDark: '#121210',
+  },
+  {
+    id: 'oceano',
+    name: 'Océano',
+    swatchLight: '#1D5682',
+    swatchDark: '#7EC3F0',
+    bgPreviewLight: '#EEF3F7',
+    bgPreviewDark: '#0F1419',
+  },
+  {
+    id: 'terracota',
+    name: 'Terracota',
+    swatchLight: '#A63D20',
+    swatchDark: '#F29B7C',
+    bgPreviewLight: '#F7EFE9',
+    bgPreviewDark: '#16110E',
+  },
+  {
+    id: 'ciruela',
+    name: 'Ciruela',
+    swatchLight: '#6C3568',
+    swatchDark: '#DAA0D7',
+    bgPreviewLight: '#F4EFF5',
+    bgPreviewDark: '#151017',
+  },
+  {
+    id: 'ambar',
+    name: 'Ámbar',
+    swatchLight: '#8F560C',
+    swatchDark: '#F0BC65',
+    bgPreviewLight: '#F7F2E6',
+    bgPreviewDark: '#15120C',
+  },
+  {
+    id: 'rosa',
+    name: 'Rosa',
+    swatchLight: '#9B3353',
+    swatchDark: '#EEA0B9',
+    bgPreviewLight: '#F7EFF2',
+    bgPreviewDark: '#161013',
+  },
+];
 
 export type StoryStatus = 'Borrador' | 'En desarrollo' | 'Revisión' | 'Terminada';
 

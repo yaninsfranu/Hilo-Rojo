@@ -47,12 +47,17 @@ export function NewStoryModal({
     if (editingStory) {
       setTitle(editingStory.title);
       setSubtitle(editingStory.subtitle);
-      if (STORY_GENRES.includes(editingStory.genre) && editingStory.genre !== 'Otro') {
+      if (
+        STORY_GENRES.includes(editingStory.genre) &&
+        editingStory.genre !== 'Otro'
+      ) {
         setGenre(editingStory.genre);
         setCustomGenre('');
       } else {
         setGenre('Otro');
-        setCustomGenre(editingStory.genre === 'Otro' ? '' : editingStory.genre);
+        setCustomGenre(
+          editingStory.genre === 'Otro' ? '' : editingStory.genre
+        );
       }
       setStatus(editingStory.status);
       setSetting(editingStory.setting);
@@ -60,12 +65,17 @@ export function NewStoryModal({
     } else if (initialPrompt) {
       setTitle(initialPrompt.title);
       setSubtitle('');
-      if (STORY_GENRES.includes(initialPrompt.genre) && initialPrompt.genre !== 'Otro') {
+      if (
+        STORY_GENRES.includes(initialPrompt.genre) &&
+        initialPrompt.genre !== 'Otro'
+      ) {
         setGenre(initialPrompt.genre);
         setCustomGenre('');
       } else {
         setGenre('Otro');
-        setCustomGenre(initialPrompt.genre === 'Otro' ? '' : initialPrompt.genre);
+        setCustomGenre(
+          initialPrompt.genre === 'Otro' ? '' : initialPrompt.genre
+        );
       }
       setStatus('Borrador');
       setSetting(initialPrompt.setting);
@@ -107,27 +117,32 @@ export function NewStoryModal({
     });
   };
 
+  const inputCls =
+    'mt-1.5 min-h-[46px] w-full rounded-xl border border-line-input bg-recessed px-3.5 py-2.5 text-base text-ink placeholder:text-ink-placeholder transition-colors focus:border-accent focus:bg-surface focus:outline-none sm:text-sm';
+
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#12110F]/45 p-4 backdrop-blur-[2px] dark:bg-black/65"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="story-modal-title"
       onClick={onClose}
     >
       <div
-        className="studio-scroll max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl border border-[#CFC6B4] bg-[#FFFFFF] p-6 shadow-xl sm:p-7 dark:border-[#474036] dark:bg-[#231F1B]"
+        className="studio-scroll max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-line bg-surface p-6 pb-safe shadow-2xl sm:rounded-2xl sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line sm:hidden" />
+
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2
               id="story-modal-title"
-              className="font-display text-2xl font-semibold tracking-tight text-[#1B1916] dark:text-[#FAF6EE]"
+              className="font-display text-2xl font-semibold tracking-tight text-ink"
             >
               {editingStory ? 'Editar historia' : 'Nueva historia'}
             </h2>
-            <p className="mt-1 text-sm text-[#524C42] dark:text-[#BEB4A4]">
+            <p className="mt-1 text-sm text-ink-muted">
               {editingStory
                 ? 'Actualiza los datos principales de tu cuaderno.'
                 : 'Dale un nombre sencillo y una primera idea para empezar.'}
@@ -137,7 +152,7 @@ export function NewStoryModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar ventana"
-            className="rounded-lg p-2 text-[#524C42] transition-colors hover:bg-[#E6E0D3] hover:text-[#1B1916] dark:text-[#BEB4A4] dark:hover:bg-[#332E27] dark:hover:text-[#FAF6EE]"
+            className="flex h-10 w-10 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sub hover:text-ink"
           >
             <X className="h-5 w-5" />
           </button>
@@ -147,7 +162,7 @@ export function NewStoryModal({
           <div>
             <label
               htmlFor="story-title"
-              className="block text-sm font-medium text-[#1B1916] dark:text-[#FAF6EE]"
+              className="block text-sm font-medium text-ink"
             >
               Título
             </label>
@@ -159,7 +174,7 @@ export function NewStoryModal({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Ej. La casa del árbol"
-              className="mt-1.5 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3.5 py-2.5 text-sm text-[#1B1916] placeholder:text-[#736A5D] focus:border-[#1E5B42] focus:bg-[#FFFFFF] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE] dark:placeholder:text-[#9E9484] dark:focus:border-[#7CD0A1] dark:focus:bg-[#1D1A16]"
+              className={inputCls}
             />
           </div>
 
@@ -167,7 +182,7 @@ export function NewStoryModal({
             <div>
               <label
                 htmlFor="story-genre"
-                className="block text-sm font-medium text-[#1B1916] dark:text-[#FAF6EE]"
+                className="block text-sm font-medium text-ink"
               >
                 Género
               </label>
@@ -175,7 +190,7 @@ export function NewStoryModal({
                 id="story-genre"
                 value={genre}
                 onChange={(e) => setGenre(e.target.value)}
-                className="mt-1.5 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3.5 py-2.5 text-sm text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE] dark:focus:border-[#7CD0A1]"
+                className={inputCls}
               >
                 {STORY_GENRES.map((g) => (
                   <option key={g} value={g}>
@@ -188,7 +203,7 @@ export function NewStoryModal({
             <div>
               <label
                 htmlFor="story-status"
-                className="block text-sm font-medium text-[#1B1916] dark:text-[#FAF6EE]"
+                className="block text-sm font-medium text-ink"
               >
                 Estado
               </label>
@@ -196,7 +211,7 @@ export function NewStoryModal({
                 id="story-status"
                 value={status}
                 onChange={(e) => setStatus(e.target.value as StoryStatus)}
-                className="mt-1.5 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3.5 py-2.5 text-sm text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE] dark:focus:border-[#7CD0A1]"
+                className={inputCls}
               >
                 <option value="Borrador">Borrador</option>
                 <option value="En desarrollo">En desarrollo</option>
@@ -210,7 +225,7 @@ export function NewStoryModal({
             <div>
               <label
                 htmlFor="story-custom-genre"
-                className="block text-sm font-medium text-[#1B1916] dark:text-[#FAF6EE]"
+                className="block text-sm font-medium text-ink"
               >
                 Escribe tu género
               </label>
@@ -222,7 +237,7 @@ export function NewStoryModal({
                 value={customGenre}
                 onChange={(e) => setCustomGenre(e.target.value)}
                 placeholder="Ej. Solarpunk, diario ficticio, fábula…"
-                className="mt-1.5 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3.5 py-2.5 text-sm text-[#1B1916] placeholder:text-[#736A5D] focus:border-[#1E5B42] focus:bg-[#FFFFFF] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE] dark:placeholder:text-[#9E9484] dark:focus:border-[#7CD0A1] dark:focus:bg-[#1D1A16]"
+                className={inputCls}
               />
             </div>
           )}
@@ -230,9 +245,10 @@ export function NewStoryModal({
           <div>
             <label
               htmlFor="story-setting"
-              className="block text-sm font-medium text-[#1B1916] dark:text-[#FAF6EE]"
+              className="block text-sm font-medium text-ink"
             >
-              Lugar y época <span className="font-normal text-[#60594D] dark:text-[#B0A695]">(opcional)</span>
+              Lugar y época{' '}
+              <span className="font-normal text-ink-muted">(opcional)</span>
             </label>
             <input
               id="story-setting"
@@ -240,16 +256,17 @@ export function NewStoryModal({
               value={setting}
               onChange={(e) => setSetting(e.target.value)}
               placeholder="Ej. Un pueblo de montaña en verano"
-              className="mt-1.5 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3.5 py-2.5 text-sm text-[#1B1916] placeholder:text-[#736A5D] focus:border-[#1E5B42] focus:bg-[#FFFFFF] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE] dark:placeholder:text-[#9E9484] dark:focus:border-[#7CD0A1] dark:focus:bg-[#1D1A16]"
+              className={inputCls}
             />
           </div>
 
           <div>
             <label
               htmlFor="story-logline"
-              className="block text-sm font-medium text-[#1B1916] dark:text-[#FAF6EE]"
+              className="block text-sm font-medium text-ink"
             >
-              Idea principal <span className="font-normal text-[#60594D] dark:text-[#B0A695]">(opcional)</span>
+              Idea principal{' '}
+              <span className="font-normal text-ink-muted">(opcional)</span>
             </label>
             <textarea
               id="story-logline"
@@ -257,21 +274,21 @@ export function NewStoryModal({
               value={logline}
               onChange={(e) => setLogline(e.target.value)}
               placeholder="¿De qué trata tu historia o qué pregunta quieres explorar?"
-              className="mt-1.5 w-full resize-none rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3.5 py-2.5 text-sm leading-relaxed text-[#1B1916] placeholder:text-[#736A5D] focus:border-[#1E5B42] focus:bg-[#FFFFFF] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE] dark:placeholder:text-[#9E9484] dark:focus:border-[#7CD0A1] dark:focus:bg-[#1D1A16]"
+              className="mt-1.5 w-full resize-none rounded-xl border border-line-input bg-recessed px-3.5 py-2.5 text-base leading-relaxed text-ink placeholder:text-ink-placeholder transition-colors focus:border-accent focus:bg-surface focus:outline-none sm:text-sm"
             />
           </div>
 
-          <div className="flex items-center justify-end gap-3 pt-3">
+          <div className="flex flex-col-reverse gap-2.5 pt-3 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg px-4 py-2 text-sm font-medium text-[#524C42] transition-colors hover:bg-[#E6E0D3] hover:text-[#1B1916] dark:text-[#BEB4A4] dark:hover:bg-[#332E27] dark:hover:text-[#FAF6EE]"
+              className="min-h-[44px] rounded-xl px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-sub hover:text-ink"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="rounded-lg bg-[#1E5B42] px-5 py-2 text-sm font-medium text-[#FFFFFF] transition-colors hover:bg-[#154531] dark:bg-[#7CD0A1] dark:text-[#0E2016] dark:hover:bg-[#98DDB6]"
+              className="min-h-[46px] rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.99]"
             >
               {editingStory ? 'Guardar cambios' : 'Crear historia'}
             </button>

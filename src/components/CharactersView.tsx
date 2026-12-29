@@ -134,12 +134,12 @@ export function CharactersView({
 
   return (
     <main className="mx-auto max-w-[1280px] px-5 pb-20 pt-8 sm:px-8 sm:pt-10">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#CFC6B4] pb-6 dark:border-[#474036]">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-[#1B1916] sm:text-4xl dark:text-[#FAF6EE]">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Personajes
           </h1>
-          <p className="mt-1.5 max-w-[54ch] text-sm text-[#524C42] dark:text-[#BEB4A4]">
+          <p className="mt-1.5 max-w-[54ch] text-sm text-ink-muted">
             Anota quién es cada persona, qué busca y qué detalles la hacen única.
           </p>
         </div>
@@ -147,7 +147,7 @@ export function CharactersView({
         <button
           type="button"
           onClick={handleAddCharacter}
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1E5B42] px-4 py-2 text-sm font-medium text-[#FFFFFF] transition-colors hover:bg-[#154531] dark:bg-[#7CD0A1] dark:text-[#0E2016] dark:hover:bg-[#98DDB6]"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           Nuevo personaje
@@ -158,7 +158,7 @@ export function CharactersView({
         <div className="mt-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full max-w-sm">
             <Search
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#645C50]"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-placeholder"
               aria-hidden="true"
             />
             <input
@@ -166,12 +166,12 @@ export function CharactersView({
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Buscar personaje…"
-              className="w-full rounded-lg border border-[#C5BBAA] bg-[#FFFFFF] py-2 pl-9 pr-3 text-sm text-[#1B1916] placeholder:text-[#736A5D] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#231F1B] dark:text-[#FAF6EE]"
+              className="w-full rounded-lg border border-line-input bg-surface py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-placeholder focus:border-accent focus:outline-none"
             />
           </div>
 
           <div
-            className="flex flex-wrap items-center gap-1 rounded-lg bg-[#E6E0D3] p-1 dark:bg-[#2A2520]"
+            className="flex flex-wrap items-center gap-1 rounded-lg bg-sub p-1"
             role="group"
             aria-label="Filtrar por papel"
           >
@@ -180,8 +180,8 @@ export function CharactersView({
               onClick={() => setRoleFilter('all')}
               className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                 roleFilter === 'all'
-                  ? 'bg-[#FFFFFF] text-[#1B1916] shadow-xs dark:bg-[#443D33] dark:text-[#FAF6EE]'
-                  : 'text-[#524C42] hover:text-[#1B1916] dark:text-[#BEB4A4] dark:hover:text-[#FAF6EE]'
+                  ? 'bg-surface text-ink shadow-xs  '
+                  : 'text-ink-muted hover:text-ink  '
               }`}
             >
               Todos
@@ -193,8 +193,8 @@ export function CharactersView({
                 onClick={() => setRoleFilter(role)}
                 className={`whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
                   roleFilter === role
-                    ? 'bg-[#FFFFFF] text-[#1B1916] shadow-xs dark:bg-[#443D33] dark:text-[#FAF6EE]'
-                    : 'text-[#524C42] hover:text-[#1B1916] dark:text-[#BEB4A4] dark:hover:text-[#FAF6EE]'
+                    ? 'bg-surface text-ink shadow-xs  '
+                    : 'text-ink-muted hover:text-ink  '
                 }`}
               >
                 {role}
@@ -205,13 +205,13 @@ export function CharactersView({
       )}
 
       {filteredCharacters.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-[#BBAE9A] bg-[#FBF9F4] px-6 py-14 text-center dark:border-[#544B3F] dark:bg-[#1B1815]">
-          <p className="font-display text-xl font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+        <div className="mt-10 rounded-2xl border border-dashed border-line-input bg-recessed px-6 py-14 text-center">
+          <p className="font-display text-xl font-semibold text-ink">
             {story.characters.length === 0
               ? 'Todavía no hay personajes en esta historia'
               : 'Ningún personaje coincide con tu búsqueda'}
           </p>
-          <p className="mt-1.5 text-sm text-[#524C42] dark:text-[#BEB4A4]">
+          <p className="mt-1.5 text-sm text-ink-muted">
             {story.characters.length === 0
               ? 'Crea el primero y aparecerá también en tu tablero de conexiones.'
               : 'Prueba otro filtro o añade un personaje nuevo.'}
@@ -220,7 +220,7 @@ export function CharactersView({
             <button
               type="button"
               onClick={handleAddCharacter}
-              className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-[#1E5B42] px-4 py-2 text-sm font-medium text-[#FFFFFF] hover:bg-[#154531] dark:bg-[#7CD0A1] dark:text-[#0E2016]"
+              className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-on hover:bg-accent-hover"
             >
               <Plus className="h-4 w-4" />
               Añadir primer personaje
@@ -236,7 +236,7 @@ export function CharactersView({
                 key={char.id}
                 type="button"
                 onClick={() => setSelectedId(char.id)}
-                className="group flex flex-col rounded-2xl border border-[#CFC6B4] bg-[#FFFFFF] p-5 text-left transition-colors duration-150 hover:border-[#1E5B42] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5B42] dark:border-[#474036] dark:bg-[#231F1B] dark:hover:border-[#7CD0A1]"
+                className="group flex flex-col rounded-2xl border border-line bg-surface p-5 text-left transition-colors duration-150 hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
               >
                 <div className="flex items-start gap-4">
                   <AvatarPlate
@@ -246,24 +246,24 @@ export function CharactersView({
                     size="lg"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="text-xs text-[#524C42] dark:text-[#BEB4A4]">
+                    <p className="text-xs text-ink-muted">
                       {char.role}
                       {char.age ? ` · ${char.age} años` : ''}
                     </p>
-                    <h2 className="font-display mt-0.5 truncate text-xl font-semibold text-[#1B1916] transition-colors group-hover:text-[#1E5B42] dark:text-[#FAF6EE] dark:group-hover:text-[#7CD0A1]">
+                    <h2 className="font-display mt-0.5 truncate text-xl font-semibold text-ink transition-colors group-hover:text-accent">
                       {char.name}
                     </h2>
-                    <p className="truncate text-xs text-[#5B5449] dark:text-[#B0A695]">
+                    <p className="truncate text-xs text-ink-muted">
                       {char.occupation}
                     </p>
-                    <p className="font-mono mt-1.5 text-xs tabular-nums text-[#645C50]">
+                    <p className="font-mono mt-1.5 text-xs tabular-nums text-ink-placeholder">
                       {count} {count === 1 ? 'hilo' : 'hilos'}
                     </p>
                   </div>
                 </div>
 
                 {(char.truth || char.desire) && (
-                  <p className="mt-4 line-clamp-2 border-t border-[#DDD5C6] pt-3.5 text-sm leading-relaxed text-[#3D3830] dark:border-[#3A342C] dark:text-[#DFD7C8]">
+                  <p className="mt-4 line-clamp-2 border-t border-line-soft pt-3.5 text-sm leading-relaxed text-ink-body">
                     {char.truth || char.desire}
                   </p>
                 )}
@@ -276,16 +276,16 @@ export function CharactersView({
       {/* Character Dossier Modal */}
       {activeChar && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#12110F]/50 p-3 backdrop-blur-[2px] sm:p-6 dark:bg-black/70"
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
           onClick={() => setSelectedId(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="studio-scroll flex max-h-[92vh] w-full max-w-3xl flex-col overflow-y-auto rounded-2xl border border-[#CFC6B4] bg-[#FFFFFF] p-6 shadow-xl sm:p-8 dark:border-[#474036] dark:bg-[#231F1B]"
+            className="studio-scroll flex max-h-[92dvh] w-full max-w-3xl flex-col overflow-y-auto rounded-t-3xl border border-line bg-surface p-5 pb-safe shadow-2xl sm:rounded-2xl sm:p-8"
           >
-            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-[#DDD5C6] pb-5 dark:border-[#3A342C]">
+            <div className="flex flex-wrap items-start justify-between gap-4 border-b border-line-soft pb-5">
               <div className="flex items-center gap-4">
                 <AvatarPlate
                   name={activeChar.name}
@@ -301,9 +301,9 @@ export function CharactersView({
                     onChange={(e) =>
                       updateChar(activeChar.id, { name: e.target.value })
                     }
-                    className="font-display w-full bg-transparent text-2xl font-semibold tracking-tight text-[#1B1916] focus:outline-none dark:text-[#FAF6EE]"
+                    className="font-display w-full bg-transparent text-2xl font-semibold tracking-tight text-ink focus:outline-none"
                   />
-                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-[#524C42] dark:text-[#BEB4A4]">
+                  <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-ink-muted">
                     <span>{activeChar.role}</span>
                     {!activeChar.image && (
                       <>
@@ -320,7 +320,7 @@ export function CharactersView({
                               style={{ backgroundColor: t.bg }}
                               className={`h-3.5 w-3.5 rounded-full transition-transform ${
                                 activeChar.avatarTone === t.bg
-                                  ? 'scale-125 ring-2 ring-[#1E5B42] ring-offset-1 dark:ring-[#7CD0A1]'
+                                  ? 'scale-125 ring-2 ring-accent ring-offset-1 '
                                   : ''
                               }`}
                             />
@@ -336,7 +336,7 @@ export function CharactersView({
                 type="button"
                 onClick={() => setSelectedId(null)}
                 aria-label="Cerrar ficha"
-                className="rounded-lg p-2 text-[#524C42] hover:bg-[#E6E0D3] dark:text-[#BEB4A4] dark:hover:bg-[#332E27]"
+                className="rounded-lg p-2 text-ink-muted hover:bg-sub"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -346,7 +346,7 @@ export function CharactersView({
               <div className="space-y-4 lg:col-span-8">
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                   <div>
-                    <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                    <label className="block text-xs font-medium text-ink-muted">
                       Papel
                     </label>
                     <select
@@ -356,7 +356,7 @@ export function CharactersView({
                           role: e.target.value as CharacterRole,
                         })
                       }
-                      className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3 py-2 text-sm text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
                     >
                       {CHARACTER_ROLES.map((r) => (
                         <option key={r} value={r}>
@@ -366,7 +366,7 @@ export function CharactersView({
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                    <label className="block text-xs font-medium text-ink-muted">
                       Oficio
                     </label>
                     <input
@@ -377,11 +377,11 @@ export function CharactersView({
                           occupation: e.target.value,
                         })
                       }
-                      className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3 py-2 text-sm text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                    <label className="block text-xs font-medium text-ink-muted">
                       Edad
                     </label>
                     <input
@@ -391,14 +391,14 @@ export function CharactersView({
                         updateChar(activeChar.id, { age: e.target.value })
                       }
                       placeholder="Ej. 32"
-                      className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3 py-2 text-sm text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-3 py-2 text-sm text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                    <label className="block text-xs font-medium text-ink-muted">
                       Lo que muestra
                     </label>
                     <textarea
@@ -408,11 +408,11 @@ export function CharactersView({
                         updateChar(activeChar.id, { facade: e.target.value })
                       }
                       placeholder="Cómo lo perciben los demás."
-                      className="mt-1 w-full resize-none rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] p-3 text-sm leading-relaxed text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full resize-none rounded-lg border border-line-input bg-recessed p-3 text-sm leading-relaxed text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#1E5B42] dark:text-[#7CD0A1]">
+                    <label className="block text-xs font-medium text-accent">
                       Lo que guarda
                     </label>
                     <textarea
@@ -422,14 +422,14 @@ export function CharactersView({
                         updateChar(activeChar.id, { truth: e.target.value })
                       }
                       placeholder="Un secreto, miedo o recuerdo importante."
-                      className="mt-1 w-full resize-none rounded-lg border border-[#9FC2AE] bg-[#EBF4EE] p-3 text-sm leading-relaxed text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#417056] dark:bg-[#192820] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full resize-none rounded-lg border border-accent-border bg-accent-soft p-3 text-sm leading-relaxed text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div>
-                    <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                    <label className="block text-xs font-medium text-ink-muted">
                       Qué busca
                     </label>
                     <textarea
@@ -438,11 +438,11 @@ export function CharactersView({
                       onChange={(e) =>
                         updateChar(activeChar.id, { desire: e.target.value })
                       }
-                      className="mt-1 w-full resize-none rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] p-2.5 text-sm leading-relaxed text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full resize-none rounded-lg border border-line-input bg-recessed p-2.5 text-sm leading-relaxed text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                    <label className="block text-xs font-medium text-ink-muted">
                       Qué le cuesta
                     </label>
                     <textarea
@@ -451,13 +451,13 @@ export function CharactersView({
                       onChange={(e) =>
                         updateChar(activeChar.id, { flaw: e.target.value })
                       }
-                      className="mt-1 w-full resize-none rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] p-2.5 text-sm leading-relaxed text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full resize-none rounded-lg border border-line-input bg-recessed p-2.5 text-sm leading-relaxed text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                  <label className="block text-xs font-medium text-ink-muted">
                     Notas libres
                   </label>
                   <textarea
@@ -467,15 +467,15 @@ export function CharactersView({
                       updateChar(activeChar.id, { notes: e.target.value })
                     }
                     placeholder="Detalles de voz, gestos, frases o ideas de escenas…"
-                    className="mt-1 w-full resize-y rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] p-3 text-sm leading-relaxed text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                    className="mt-1 w-full resize-y rounded-lg border border-line-input bg-recessed p-3 text-sm leading-relaxed text-ink focus:border-accent focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="space-y-6 lg:col-span-4 lg:border-l lg:border-[#DDD5C6] lg:pl-6 dark:lg:border-[#3A342C]">
+              <div className="space-y-6 lg:col-span-4 lg:border-l lg:border-line-soft lg:pl-6 dark:lg:border-[#3A342C]">
                 <div>
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+                    <h3 className="text-xs font-semibold text-ink">
                       Hilos conectados
                     </h3>
                     <button
@@ -484,7 +484,7 @@ export function CharactersView({
                         setSelectedId(null);
                         onJumpToWeb();
                       }}
-                      className="text-xs font-medium text-[#1E5B42] hover:underline dark:text-[#7CD0A1]"
+                      className="text-xs font-medium text-accent hover:underline"
                     >
                       Ver telaraña
                     </button>
@@ -508,12 +508,12 @@ export function CharactersView({
                             key={cn.id}
                             type="button"
                             onClick={() => setSelectedId(other.id)}
-                            className="w-full rounded-lg border border-[#DDD5C6] p-2.5 text-left transition-colors hover:border-[#1E5B42] dark:border-[#3A342C] dark:hover:border-[#7CD0A1]"
+                            className="w-full rounded-lg border border-line-soft p-2.5 text-left transition-colors hover:border-accent"
                           >
-                            <p className="text-xs font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+                            <p className="text-xs font-medium text-ink">
                               {other.name}
                             </p>
-                            <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-[#524C42] dark:text-[#BEB4A4]">
+                            <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-ink-muted">
                               <span
                                 aria-hidden="true"
                                 className="inline-block h-2 w-2 shrink-0 rounded-full"
@@ -535,13 +535,13 @@ export function CharactersView({
                         cn.sourceId === activeChar.id ||
                         cn.targetId === activeChar.id
                     ).length === 0 && (
-                      <p className="text-xs text-[#645C50]">Sin conexiones todavía.</p>
+                      <p className="text-xs text-ink-placeholder">Sin conexiones todavía.</p>
                     )}
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+                  <h3 className="text-xs font-semibold text-ink">
                     Tramas donde aparece
                   </h3>
                   <div className="mt-3 space-y-2">
@@ -550,7 +550,7 @@ export function CharactersView({
                       return (
                         <label
                           key={plot.id}
-                          className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-[#DDD5C6] p-2.5 text-xs transition-colors hover:bg-[#FBF9F4] dark:border-[#3A342C] dark:hover:bg-[#2A2520]"
+                          className="flex cursor-pointer items-start gap-2.5 rounded-lg border border-line-soft p-2.5 text-xs transition-colors hover:bg-recessed"
                         >
                           <input
                             type="checkbox"
@@ -558,13 +558,13 @@ export function CharactersView({
                             onChange={() =>
                               toggleCharInPlot(plot.id, activeChar.id)
                             }
-                            className="mt-0.5 accent-[#1E5B42] dark:accent-[#7CD0A1]"
+                            className="mt-0.5 accent-[var(--accent)]"
                           />
                           <div>
-                            <p className="font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+                            <p className="font-medium text-ink">
                               {plot.title}
                             </p>
-                            <p className="text-[11px] text-[#524C42] dark:text-[#BEB4A4]">
+                            <p className="text-[11px] text-ink-muted">
                               {plot.category}
                             </p>
                           </div>
@@ -572,12 +572,12 @@ export function CharactersView({
                       );
                     })}
                     {story.plots.length === 0 && (
-                      <p className="text-xs text-[#645C50]">No hay tramas aún.</p>
+                      <p className="text-xs text-ink-placeholder">No hay tramas aún.</p>
                     )}
                   </div>
                 </div>
 
-                <div className="border-t border-[#DDD5C6] pt-4 dark:border-[#3A342C]">
+                <div className="border-t border-line-soft pt-4">
                   <button
                     type="button"
                     onClick={() => {

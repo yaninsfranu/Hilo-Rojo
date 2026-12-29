@@ -8,6 +8,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import {
+  ACCENT_PALETTES,
+  AccentPaletteId,
   BeatStage,
   PlotArc,
   PlotBeat,
@@ -20,6 +22,7 @@ import { createId } from '../utils/storage';
 interface PlotsViewProps {
   story: Story;
   theme: ThemeMode;
+  accent: AccentPaletteId;
   onUpdateStory: (updater: (prev: Story) => Story) => void;
   onInspectPlotInWeb: (plotId: string) => void;
 }
@@ -43,9 +46,11 @@ const BEAT_STAGES: BeatStage[] = [
 function TensionCurveChart({
   beats,
   theme,
+  accent: accentId,
 }: {
   beats: PlotBeat[];
   theme: ThemeMode;
+  accent: AccentPaletteId;
 }) {
   if (beats.length === 0) return null;
 
@@ -72,14 +77,16 @@ function TensionCurveChart({
     points[0].x
   } ${height - padY} Z`;
 
-  const accent = theme === 'dark' ? '#7CD0A1' : '#1E5B42';
+  const palette =
+    ACCENT_PALETTES.find((p) => p.id === accentId) ?? ACCENT_PALETTES[0];
+  const accent = theme === 'dark' ? palette.swatchDark : palette.swatchLight;
   const gridColor =
     theme === 'dark' ? 'rgba(250,246,238,0.16)' : 'rgba(44,39,32,0.16)';
   const labelColor = theme === 'dark' ? '#BEB4A4' : '#524C42';
 
   return (
-    <div className="rounded-xl border border-[#CFC6B4] bg-[#FBF9F4] p-4 dark:border-[#474036] dark:bg-[#1B1815]">
-      <div className="mb-2 flex items-center justify-between text-xs text-[#524C42] dark:text-[#BEB4A4]">
+    <div className="rounded-xl border border-line bg-recessed p-4">
+      <div className="mb-2 flex items-center justify-between text-xs text-ink-muted">
         <span>Ritmo de la trama</span>
         <span className="font-mono tabular-nums">1 – 10</span>
       </div>
@@ -135,7 +142,7 @@ function TensionCurveChart({
               cx={p.x}
               cy={p.y}
               r={4.5}
-              fill={p.beat.completed ? accent : theme === 'dark' ? '#231F1B' : '#FFFFFF'}
+              fill={p.beat.completed ? accent : 'var(--bg-surface)'}
               stroke={accent}
               strokeWidth={2}
             />
@@ -161,6 +168,7 @@ function TensionCurveChart({
 export function PlotsView({
   story,
   theme,
+  accent,
   onUpdateStory,
   onInspectPlotInWeb,
 }: PlotsViewProps) {
@@ -259,12 +267,12 @@ export function PlotsView({
 
   return (
     <main className="mx-auto max-w-[1280px] px-5 pb-20 pt-8 sm:px-8 sm:pt-10">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#CFC6B4] pb-6 dark:border-[#474036]">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
         <div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-[#1B1916] sm:text-4xl dark:text-[#FAF6EE]">
+          <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
             Tramas principales
           </h1>
-          <p className="mt-1.5 max-w-[54ch] text-sm text-[#524C42] dark:text-[#BEB4A4]">
+          <p className="mt-1.5 max-w-[54ch] text-sm text-ink-muted">
             Organiza las líneas de tu historia, anota pistas y ordena tus escenas con calma.
           </p>
         </div>
@@ -272,7 +280,7 @@ export function PlotsView({
         <button
           type="button"
           onClick={handleAddPlot}
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#1E5B42] px-4 py-2 text-sm font-medium text-[#FFFFFF] transition-colors hover:bg-[#154531] dark:bg-[#7CD0A1] dark:text-[#0E2016] dark:hover:bg-[#98DDB6]"
+          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           Nueva trama
@@ -280,17 +288,17 @@ export function PlotsView({
       </div>
 
       {story.plots.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-[#BBAE9A] bg-[#FBF9F4] px-6 py-14 text-center dark:border-[#544B3F] dark:bg-[#1B1815]">
-          <h2 className="font-display text-2xl font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+        <div className="mt-10 rounded-2xl border border-dashed border-line-input bg-recessed px-6 py-14 text-center">
+          <h2 className="font-display text-2xl font-semibold text-ink">
             Aún no hay tramas en esta historia
           </h2>
-          <p className="mt-2 text-sm text-[#524C42] dark:text-[#BEB4A4]">
+          <p className="mt-2 text-sm text-ink-muted">
             Empieza con una pregunta sencilla y añade las escenas que la van desarrollando.
           </p>
           <button
             type="button"
             onClick={handleAddPlot}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-[#1E5B42] px-4 py-2 text-sm font-medium text-[#FFFFFF] hover:bg-[#154531] dark:bg-[#7CD0A1] dark:text-[#0E2016]"
+            className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-on hover:bg-accent-hover"
           >
             <Plus className="h-4 w-4" />
             Crear primera trama
@@ -309,11 +317,11 @@ export function PlotsView({
                   onClick={() => setSelectedPlotId(plot.id)}
                   className={`w-full rounded-xl border p-4 text-left transition-colors ${
                     active
-                      ? 'border-[#1E5B42] bg-[#FFFFFF] dark:border-[#7CD0A1] dark:bg-[#231F1B]'
-                      : 'border-[#CFC6B4] bg-[#FBF9F4] hover:border-[#AEA38F] hover:bg-[#FFFFFF] dark:border-[#474036] dark:bg-[#1B1815] dark:hover:border-[#695E50] dark:hover:bg-[#231F1B]'
+                      ? 'border-accent bg-surface  '
+                      : 'border-line bg-recessed hover:border-line-input hover:bg-surface    '
                   }`}
                 >
-                  <div className="flex items-center justify-between gap-2 text-xs text-[#524C42] dark:text-[#BEB4A4]">
+                  <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
                     <span>
                       <span className="font-mono tabular-nums">
                         {String(index + 1).padStart(2, '0')}
@@ -324,7 +332,7 @@ export function PlotsView({
                       {doneCount}/{plot.beats.length}
                     </span>
                   </div>
-                  <h2 className="font-display mt-1.5 text-lg font-semibold leading-snug text-[#1B1916] dark:text-[#FAF6EE]">
+                  <h2 className="font-display mt-1.5 text-lg font-semibold leading-snug text-ink">
                     {plot.title}
                   </h2>
                 </button>
@@ -334,7 +342,7 @@ export function PlotsView({
 
           {activePlot && (
             <section className="space-y-6 lg:col-span-8">
-              <div className="rounded-2xl border border-[#CFC6B4] bg-[#FFFFFF] p-6 sm:p-7 dark:border-[#474036] dark:bg-[#231F1B]">
+              <div className="rounded-2xl border border-line bg-surface p-6 sm:p-7">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
                     <input
@@ -344,7 +352,7 @@ export function PlotsView({
                       onChange={(e) =>
                         updatePlot(activePlot.id, { title: e.target.value })
                       }
-                      className="font-display w-full bg-transparent text-2xl font-semibold tracking-tight text-[#1B1916] focus:outline-none sm:text-3xl dark:text-[#FAF6EE]"
+                      className="font-display w-full bg-transparent text-2xl font-semibold tracking-tight text-ink focus:outline-none sm:text-3xl"
                     />
                     <div className="mt-3 flex flex-wrap items-center gap-3">
                       <select
@@ -355,7 +363,7 @@ export function PlotsView({
                             category: e.target.value as PlotCategory,
                           })
                         }
-                        className="rounded-md border border-[#C5BBAA] bg-[#FBF9F4] px-2.5 py-1 text-xs font-medium text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                        className="rounded-md border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink focus:border-accent focus:outline-none"
                       >
                         {PLOT_CATEGORIES.map((cat) => (
                           <option key={cat} value={cat}>
@@ -372,7 +380,7 @@ export function PlotsView({
                             status: e.target.value as PlotArc['status'],
                           })
                         }
-                        className="rounded-md border border-[#C5BBAA] bg-[#FBF9F4] px-2.5 py-1 text-xs font-medium text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                        className="rounded-md border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink focus:border-accent focus:outline-none"
                       >
                         <option value="Activa">Activa</option>
                         <option value="En pausa">En pausa</option>
@@ -382,7 +390,7 @@ export function PlotsView({
                       <button
                         type="button"
                         onClick={() => onInspectPlotInWeb(activePlot.id)}
-                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#1E5B42] hover:underline dark:text-[#7CD0A1]"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-accent hover:underline"
                       >
                         <Network className="h-3.5 w-3.5" aria-hidden="true" />
                         Ver en Telaraña
@@ -400,7 +408,7 @@ export function PlotsView({
                       }))
                     }
                     aria-label="Eliminar trama"
-                    className="rounded-lg p-2 text-[#645C50] transition-colors hover:bg-[#E6E0D3] hover:text-[#A23B22] dark:hover:bg-[#332E27] dark:hover:text-[#EC8F75]"
+                    className="rounded-lg p-2 text-ink-placeholder transition-colors hover:bg-sub hover:text-[#A23B22] dark:hover:text-[#EC8F75]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -408,7 +416,7 @@ export function PlotsView({
 
                 <div className="mt-5 space-y-4">
                   <div>
-                    <label className="block text-xs font-medium text-[#1E5B42] dark:text-[#7CD0A1]">
+                    <label className="block text-xs font-medium text-accent">
                       Pregunta principal
                     </label>
                     <input
@@ -418,11 +426,11 @@ export function PlotsView({
                         updatePlot(activePlot.id, { question: e.target.value })
                       }
                       placeholder="¿Qué quieres descubrir o resolver en esta línea?"
-                      className="mt-1 w-full rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3.5 py-2 text-sm text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                    <label className="block text-xs font-medium text-ink-muted">
                       Resumen
                     </label>
                     <textarea
@@ -432,13 +440,13 @@ export function PlotsView({
                         updatePlot(activePlot.id, { summary: e.target.value })
                       }
                       placeholder="Resume brevemente hacia dónde camina esta trama."
-                      className="mt-1 w-full resize-none rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] p-3 text-sm leading-relaxed text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+                      className="mt-1 w-full resize-none rounded-lg border border-line-input bg-recessed p-3 text-sm leading-relaxed text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
 
                   {story.characters.length > 0 && (
                     <div>
-                      <p className="text-xs font-medium text-[#524C42] dark:text-[#BEB4A4]">
+                      <p className="text-xs font-medium text-ink-muted">
                         Personajes implicados
                       </p>
                       <div className="mt-2 flex flex-wrap gap-2">
@@ -453,8 +461,8 @@ export function PlotsView({
                               }
                               className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
                                 selected
-                                  ? 'border-[#1E5B42] bg-[#1E5B42]/10 text-[#133D2B] dark:border-[#7CD0A1] dark:bg-[#7CD0A1]/18 dark:text-[#D1F2DF]'
-                                  : 'border-[#C5BBAA] text-[#524C42] hover:border-[#968A76] dark:border-[#544B3F] dark:text-[#BEB4A4]'
+                                  ? 'border-accent bg-accent/10 text-accent-deep   '
+                                  : 'border-line-input text-ink-muted hover:border-[#968A76]  '
                               }`}
                             >
                               {selected && (
@@ -470,17 +478,17 @@ export function PlotsView({
                 </div>
               </div>
 
-              <TensionCurveChart beats={activePlot.beats} theme={theme} />
+              <TensionCurveChart beats={activePlot.beats} theme={theme} accent={accent} />
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-xl font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+                  <h3 className="font-display text-xl font-semibold text-ink">
                     Escenas ({activePlot.beats.length})
                   </h3>
                   <button
                     type="button"
                     onClick={() => handleAddBeat(activePlot)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-[#C5BBAA] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#1B1916] transition-colors hover:border-[#1E5B42] hover:text-[#1E5B42] dark:border-[#544B3F] dark:bg-[#231F1B] dark:text-[#FAF6EE] dark:hover:border-[#7CD0A1] dark:hover:text-[#7CD0A1]"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-line-input bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                   >
                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     Añadir escena
@@ -493,8 +501,8 @@ export function PlotsView({
                       key={beat.id}
                       className={`rounded-xl border p-5 transition-colors ${
                         beat.completed
-                          ? 'border-[#C5BBAA] bg-[#FBF9F4] dark:border-[#3A342C] dark:bg-[#1B1815]'
-                          : 'border-[#CFC6B4] bg-[#FFFFFF] dark:border-[#474036] dark:bg-[#231F1B]'
+                          ? 'border-line-input bg-recessed  '
+                          : 'border-line bg-surface  '
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -513,14 +521,14 @@ export function PlotsView({
                             }
                             className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors ${
                               beat.completed
-                                ? 'border-[#1E5B42] bg-[#1E5B42] text-[#FFFFFF] dark:border-[#7CD0A1] dark:bg-[#7CD0A1] dark:text-[#0E2016]'
-                                : 'border-[#B3A793] text-transparent hover:border-[#1E5B42] dark:border-[#5F5548]'
+                                ? 'border-accent bg-accent text-accent-on  '
+                                : 'border-[#B3A793] text-transparent hover:border-accent dark:border-[#5F5548]'
                             }`}
                           >
                             <Check className="h-3.5 w-3.5" />
                           </button>
 
-                          <span className="font-mono text-xs tabular-nums text-[#645C50]">
+                          <span className="font-mono text-xs tabular-nums text-ink-placeholder">
                             {String(idx + 1).padStart(2, '0')}
                           </span>
 
@@ -532,7 +540,7 @@ export function PlotsView({
                                 stage: e.target.value as BeatStage,
                               })
                             }
-                            className="rounded-md border border-[#C5BBAA] bg-transparent px-2 py-1 text-xs font-medium text-[#524C42] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:text-[#EBE4D7]"
+                            className="rounded-md border border-line-input bg-transparent px-2 py-1 text-xs font-medium text-ink-muted focus:border-accent focus:outline-none"
                           >
                             {BEAT_STAGES.map((st) => (
                               <option key={st} value={st}>
@@ -543,7 +551,7 @@ export function PlotsView({
                         </div>
 
                         <div className="flex items-center gap-2">
-                          <label className="flex items-center gap-2 text-xs text-[#524C42] dark:text-[#BEB4A4]">
+                          <label className="flex items-center gap-2 text-xs text-ink-muted">
                             <span>Intensidad</span>
                             <input
                               type="range"
@@ -555,9 +563,9 @@ export function PlotsView({
                                   tension: Number(e.target.value),
                                 })
                               }
-                              className="w-20 accent-[#1E5B42] dark:accent-[#7CD0A1]"
+                              className="w-20 accent-[var(--accent)]"
                             />
-                            <span className="font-mono w-4 text-right tabular-nums text-[#1B1916] dark:text-[#FAF6EE]">
+                            <span className="font-mono w-4 text-right tabular-nums text-ink">
                               {beat.tension}
                             </span>
                           </label>
@@ -567,7 +575,7 @@ export function PlotsView({
                             disabled={idx === 0}
                             onClick={() => moveBeat(activePlot, idx, -1)}
                             aria-label="Mover arriba"
-                            className="rounded p-1 text-[#645C50] hover:bg-[#E6E0D3] hover:text-[#1B1916] disabled:opacity-30 dark:hover:bg-[#332E27] dark:hover:text-[#FAF6EE]"
+                            className="rounded p-1 text-ink-placeholder hover:bg-sub hover:text-ink disabled:opacity-30"
                           >
                             <ArrowUp className="h-3.5 w-3.5" />
                           </button>
@@ -576,7 +584,7 @@ export function PlotsView({
                             disabled={idx === activePlot.beats.length - 1}
                             onClick={() => moveBeat(activePlot, idx, 1)}
                             aria-label="Mover abajo"
-                            className="rounded p-1 text-[#645C50] hover:bg-[#E6E0D3] hover:text-[#1B1916] disabled:opacity-30 dark:hover:bg-[#332E27] dark:hover:text-[#FAF6EE]"
+                            className="rounded p-1 text-ink-placeholder hover:bg-sub hover:text-ink disabled:opacity-30"
                           >
                             <ArrowDown className="h-3.5 w-3.5" />
                           </button>
@@ -590,7 +598,7 @@ export function PlotsView({
                               })
                             }
                             aria-label="Eliminar escena"
-                            className="rounded p-1 text-[#645C50] hover:bg-[#E6E0D3] hover:text-[#A23B22] dark:hover:bg-[#332E27] dark:hover:text-[#EC8F75]"
+                            className="rounded p-1 text-ink-placeholder hover:bg-sub hover:text-[#A23B22] dark:hover:text-[#EC8F75]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -608,8 +616,8 @@ export function PlotsView({
                         placeholder="Título de la escena"
                         className={`font-display mt-3 w-full bg-transparent text-lg font-semibold focus:outline-none ${
                           beat.completed
-                            ? 'text-[#5B5449] line-through decoration-[#1E5B42]/45 dark:text-[#B0A695]'
-                            : 'text-[#1B1916] dark:text-[#FAF6EE]'
+                            ? 'text-ink-muted line-through decoration-accent/50'
+                            : 'text-ink '
                         }`}
                       />
 
@@ -622,7 +630,7 @@ export function PlotsView({
                           })
                         }
                         placeholder="¿Qué sucede en esta escena?"
-                        className="mt-2 w-full resize-none rounded-lg border border-[#DDD5C6] bg-transparent p-2.5 text-sm leading-relaxed text-[#3D3830] focus:border-[#1E5B42] focus:outline-none dark:border-[#3A342C] dark:text-[#B3A793]"
+                        className="mt-2 w-full resize-none rounded-lg border border-line-soft bg-transparent p-2.5 text-sm leading-relaxed text-ink-body focus:border-accent focus:outline-none"
                       />
 
                       <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
@@ -638,7 +646,7 @@ export function PlotsView({
                             })
                           }
                           placeholder="Un objeto, frase o pista para retomar más adelante…"
-                          className="w-full rounded-md border border-[#DDD5C6] bg-transparent px-2.5 py-1.5 text-xs text-[#1B1916] focus:border-[#9A5B12] focus:outline-none dark:border-[#3A342C] dark:text-[#FAF6EE]"
+                          className="w-full rounded-md border border-line-soft bg-transparent px-2.5 py-1.5 text-xs text-ink focus:border-[#9A5B12] focus:outline-none"
                         />
                       </div>
                     </article>

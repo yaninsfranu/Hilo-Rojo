@@ -1,92 +1,74 @@
+import { Menu, Plus } from 'lucide-react';
 import { AppView } from '../types/story';
 
 interface TopBarProps {
   currentView: AppView;
+  onOpenMenu: () => void;
   onNavigate: (view: AppView) => void;
   onOpenNewStory: () => void;
 }
 
-const NAV_ITEMS: { id: AppView; label: string }[] = [
-  { id: 'inicio', label: 'Inicio' },
-  { id: 'telarana', label: 'Telaraña' },
-  { id: 'personajes', label: 'Personajes' },
-  { id: 'tramas', label: 'Tramas' },
-  { id: 'capitulos', label: 'Capítulos' },
-];
+const VIEW_TITLES: Record<AppView, string> = {
+  inicio: 'Hilo Rojo',
+  telarana: 'Telaraña',
+  personajes: 'Personajes',
+  tramas: 'Tramas',
+  capitulos: 'Capítulos',
+  logros: 'Logros',
+};
 
-export function TopBar({ currentView, onNavigate, onOpenNewStory }: TopBarProps) {
+export function TopBar({
+  currentView,
+  onOpenMenu,
+  onNavigate,
+  onOpenNewStory,
+}: TopBarProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-[#CFC6B4] bg-[#F2EEE5]/95 backdrop-blur-sm dark:border-[#474036] dark:bg-[#12110F]/95">
-      <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-8 px-5 sm:px-8">
-        <button
-          type="button"
-          onClick={() => onNavigate('inicio')}
-          className="font-display shrink-0 whitespace-nowrap text-xl font-semibold tracking-tight text-[#1B1916] transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5B42] dark:text-[#FAF6EE] dark:focus-visible:ring-[#7CD0A1]"
-        >
-          Hilo Rojo
-        </button>
+    <header className="sticky top-0 z-40 border-b border-line-soft bg-canvas/90 pt-safe backdrop-blur-md">
+      <div className="mx-auto flex h-13 max-w-[1280px] items-center justify-between gap-3 px-3.5 sm:h-15 sm:px-8">
+        <div className="flex min-w-0 items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenMenu}
+            aria-label="Abrir menú de secciones"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-ink transition-colors hover:bg-sub focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-95"
+          >
+            <Menu className="h-5 w-5" aria-hidden="true" />
+          </button>
 
-        <nav
-          aria-label="Navegación principal"
-          className="hidden items-center gap-7 sm:flex"
-        >
-          {NAV_ITEMS.map((item) => {
-            const active = currentView === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => onNavigate(item.id)}
-                className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5B42] dark:focus-visible:ring-[#7CD0A1] ${
-                  active
-                    ? 'text-[#1B1916] dark:text-[#FAF6EE]'
-                    : 'text-[#524C42] hover:text-[#1B1916] dark:text-[#BEB4A4] dark:hover:text-[#FAF6EE]'
-                }`}
+          <button
+            type="button"
+            onClick={() => onNavigate('inicio')}
+            className="font-display shrink-0 whitespace-nowrap text-lg font-semibold tracking-tight text-ink transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-xl"
+          >
+            Hilo Rojo
+          </button>
+
+          {currentView !== 'inicio' && (
+            <>
+              <span
+                aria-hidden="true"
+                className="text-sm text-ink-muted/60"
               >
-                {item.label}
-                <span
-                  aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-[2px] h-[2px] rounded-full bg-[#1E5B42] transition-opacity duration-150 dark:bg-[#7CD0A1] ${
-                    active ? 'opacity-100' : 'opacity-0'
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </nav>
+                /
+              </span>
+              <span className="truncate text-sm font-medium text-ink-muted">
+                {VIEW_TITLES[currentView]}
+              </span>
+            </>
+          )}
+        </div>
 
         <button
           type="button"
           onClick={onOpenNewStory}
-          className="shrink-0 whitespace-nowrap rounded-lg bg-[#1E5B42] px-4 py-2 text-sm font-medium text-[#FFFFFF] transition-colors duration-150 hover:bg-[#154531] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5B42] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F2EEE5] dark:bg-[#7CD0A1] dark:text-[#0E2016] dark:hover:bg-[#98DDB6] dark:focus-visible:ring-[#7CD0A1] dark:focus-visible:ring-offset-[#12110F]"
+          className="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl bg-accent px-3 py-1.5 text-xs font-medium text-accent-on transition-colors duration-150 hover:bg-accent-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent active:scale-[0.98] sm:min-h-[38px] sm:px-4 sm:text-sm"
         >
-          Nueva historia
+          <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
+          <span className="sm:hidden">Nueva</span>
+          <span className="hidden sm:inline">Nueva historia</span>
         </button>
       </div>
-
-      {/* Compact mobile nav */}
-      <nav
-        aria-label="Navegación móvil"
-        className="flex items-center justify-around border-t border-[#CFC6B4] px-2 py-1.5 sm:hidden dark:border-[#474036]"
-      >
-        {NAV_ITEMS.map((item) => {
-          const active = currentView === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => onNavigate(item.id)}
-              className={`min-h-[36px] shrink-0 whitespace-nowrap px-3 text-xs font-medium transition-colors ${
-                active
-                  ? 'text-[#1E5B42] dark:text-[#7CD0A1]'
-                  : 'text-[#524C42] dark:text-[#BEB4A4]'
-              }`}
-            >
-              {item.label}
-            </button>
-          );
-        })}
-      </nav>
     </header>
   );
 }

@@ -1,9 +1,17 @@
 import { SEED_STORIES } from '../data/seedStories';
-import { RELATION_META, Story, ThemeMode, WritingProgress } from '../types/story';
+import {
+  ACCENT_PALETTES,
+  AccentPaletteId,
+  RELATION_META,
+  Story,
+  ThemeMode,
+  WritingProgress,
+} from '../types/story';
 
 const STORIES_KEY = 'hilo-rojo-stories-v2';
 const ACTIVE_STORY_KEY = 'hilo-rojo-active-story-v2';
 const THEME_KEY = 'hilo-rojo-theme';
+const ACCENT_KEY = 'hilo-rojo-accent';
 const PROGRESS_KEY = 'hilo-rojo-progress-v1';
 
 export function getTodayKey(): string {
@@ -107,6 +115,40 @@ export function saveTheme(mode: ThemeMode): void {
     document.documentElement.classList.add('dark');
   } else {
     document.documentElement.classList.remove('dark');
+  }
+  syncMetaThemeColor(loadAccent(), mode);
+}
+
+export function loadAccent(): AccentPaletteId {
+  try {
+    const saved = localStorage.getItem(ACCENT_KEY);
+    if (ACCENT_PALETTES.some((p) => p.id === saved)) {
+      return saved as AccentPaletteId;
+    }
+  } catch {
+    // ignore
+  }
+  return 'bosque';
+}
+
+export function saveAccent(accent: AccentPaletteId, mode?: ThemeMode): void {
+  try {
+    localStorage.setItem(ACCENT_KEY, accent);
+  } catch {
+    // ignore
+  }
+  document.documentElement.setAttribute('data-accent', accent);
+  const resolvedMode =
+    mode ?? (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+  syncMetaThemeColor(accent, resolvedMode);
+}
+
+function syncMetaThemeColor(accent: AccentPaletteId, mode: ThemeMode): void {
+  const palette = ACCENT_PALETTES.find((p) => p.id === accent) ?? ACCENT_PALETTES[0];
+  const color = mode === 'dark' ? palette.bgPreviewDark : palette.swatchLight;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) {
+    meta.setAttribute('content', color);
   }
 }
 

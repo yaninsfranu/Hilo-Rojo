@@ -6,18 +6,22 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Award } from 'lucide-react';
 import {
-  AchievementsModal,
+  AchievementsView,
   computeAchievements,
 } from './components/AchievementsSection';
+import { AppearanceSheet } from './components/AppearanceSheet';
 import { ChaptersView } from './components/ChaptersView';
 import { CharactersView } from './components/CharactersView';
 import { HomeView } from './components/HomeView';
 import { NewStoryModal, pickCoverTone } from './components/NewStoryModal';
 import { PlotsView } from './components/PlotsView';
+import { OfflineIndicator } from './components/PWAInstallButton';
+import { SideMenuDrawer } from './components/SideMenuDrawer';
 import { ThreadWebView } from './components/ThreadWebView';
 import { TopBar } from './components/TopBar';
 import { WorkspaceBar } from './components/WorkspaceBar';
 import {
+  AccentPaletteId,
   AppView,
   Story,
   StoryPrompt,
@@ -29,10 +33,12 @@ import {
   createId,
   exportStoryAsMarkdown,
   getTodayKey,
+  loadAccent,
   loadActiveStoryId,
   loadProgress,
   loadStories,
   loadTheme,
+  saveAccent,
   saveActiveStoryId,
   saveProgress,
   saveStories,
@@ -47,11 +53,13 @@ export default function App() {
   const [progress, setProgress] = useState<WritingProgress>(() => loadProgress());
   const [currentView, setCurrentView] = useState<AppView>('inicio');
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
+  const [accent, setAccent] = useState<AccentPaletteId>(() => loadAccent());
 
+  const [menuOpen, setMenuOpen] = useState(false);
   const [newStoryModalOpen, setNewStoryModalOpen] = useState(false);
   const [editingStoryModal, setEditingStoryModal] = useState<Story | null>(null);
   const [initialPrompt, setInitialPrompt] = useState<StoryPrompt | null>(null);
-  const [achievementsModalOpen, setAchievementsModalOpen] = useState(false);
+  const [appearanceOpen, setAppearanceOpen] = useState(false);
 
   const [focusCharacterId, setFocusCharacterId] = useState<string | null>(null);
   const [highlightedPlotId, setHighlightedPlotId] = useState<string | null>(null);
@@ -86,6 +94,10 @@ export default function App() {
   useEffect(() => {
     saveTheme(theme);
   }, [theme]);
+
+  useEffect(() => {
+    saveAccent(accent, theme);
+  }, [accent, theme]);
 
   useEffect(() => {
     saveStories(stories);
@@ -134,7 +146,7 @@ export default function App() {
   }, []);
 
   const handleNavigate = (view: AppView) => {
-    if (view !== 'inicio' && !activeStory) {
+    if (view !== 'inicio' && view !== 'logros' && !activeStory) {
       setInitialPrompt(null);
       setEditingStoryModal(null);
       setNewStoryModalOpen(true);
@@ -241,9 +253,10 @@ export default function App() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F2EEE5] text-[#1B1916] transition-colors duration-200 dark:bg-[#12110F] dark:text-[#FAF6EE]">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink transition-colors duration-200">
       <TopBar
         currentView={currentView}
+        onOpenMenu={() => setMenuOpen(true)}
         onNavigate={handleNavigate}
         onOpenNewStory={() => {
           setEditingStoryModal(null);
@@ -257,13 +270,13 @@ export default function App() {
         stories={stories}
         activeStory={activeStory}
         theme={theme}
-        unlockedAchievements={achievementSummary.unlockedCount}
-        totalAchievements={achievementSummary.items.length}
+        accent={accent}
         onSelectStory={(id) => {
           setActiveStoryId(id);
           setHighlightedPlotId(null);
         }}
         onToggleTheme={setTheme}
+        onOpenAppearance={() => setAppearanceOpen(true)}
         onEditStory={() => {
           if (!activeStory) return;
           setInitialPrompt(null);
@@ -273,7 +286,6 @@ export default function App() {
         onExportMarkdown={() => {
           if (activeStory) exportStoryAsMarkdown(activeStory);
         }}
-        onOpenAchievements={() => setAchievementsModalOpen(true)}
       />
 
       <div className="flex-1">
@@ -281,7 +293,8 @@ export default function App() {
           <HomeView
             stories={stories}
             activeStoryId={activeStoryId}
-            progress={progress}
+            unlockedAchievements={achievementSummary.unlockedCount}
+            totalAchievements={achievementSummary.items.length}
             onOpenStory={handleOpenStory}
             onCreateNew={() => {
               setEditingStoryModal(null);
@@ -295,8 +308,8 @@ export default function App() {
             }}
             onDeleteStory={handleDeleteStory}
             onImportJson={handleImportJson}
-            onLogWords={handleLogWords}
-            onChangeDailyGoal={handleChangeDailyGoal}
+            onOpenAppearance={() => setAppearanceOpen(true)}
+            onOpenAchievements={() => handleNavigate('logros')}
           />
         )}
 
@@ -304,6 +317,7 @@ export default function App() {
           <ThreadWebView
             story={activeStory}
             theme={theme}
+            accent={accent}
             highlightedPlotId={highlightedPlotId}
             onHighlightPlotChange={setHighlightedPlotId}
             onUpdateStory={updateActiveStory}
@@ -328,6 +342,7 @@ export default function App() {
           <PlotsView
             story={activeStory}
             theme={theme}
+            accent={accent}
             onUpdateStory={updateActiveStory}
             onInspectPlotInWeb={(plotId) => {
               setHighlightedPlotId(plotId);
@@ -343,46 +358,74 @@ export default function App() {
             onWordsDelta={handleLogWords}
           />
         )}
+
+        {currentView === 'logros' && (
+          <AchievementsView
+            stories={stories}
+            progress={progress}
+            onLogWords={handleLogWords}
+            onChangeDailyGoal={handleChangeDailyGoal}
+          />
+        )}
       </div>
 
       {currentView !== 'telarana' && (
-        <footer className="border-t border-[#CFC6B4] py-6 dark:border-[#474036]">
-          <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-3 px-5 text-xs text-[#524C42] sm:px-8 dark:text-[#BEB4A4]">
-            <p className="font-display text-sm font-medium text-[#1B1916] dark:text-[#FAF6EE]">
+        <footer className="border-t border-line-soft py-5">
+          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-4 text-[11px] text-ink-muted sm:px-8 sm:text-xs">
+            <p className="font-display text-sm font-medium text-ink">
               Hilo Rojo
             </p>
-            <p>Guardado automáticamente en tu navegador.</p>
+            <p>Guardado automáticamente en este dispositivo.</p>
           </div>
         </footer>
       )}
 
+      <SideMenuDrawer
+        open={menuOpen}
+        currentView={currentView}
+        activeStory={activeStory}
+        theme={theme}
+        accent={accent}
+        unlockedAchievements={achievementSummary.unlockedCount}
+        totalAchievements={achievementSummary.items.length}
+        onClose={() => setMenuOpen(false)}
+        onNavigate={handleNavigate}
+        onToggleTheme={setTheme}
+        onOpenAppearance={() => setAppearanceOpen(true)}
+      />
+
+      <OfflineIndicator />
+
       {/* Subtle achievement toast */}
       {unlockedToast && (
-        <div
+        <button
+          type="button"
           role="status"
-          className="fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-xl border border-[#1E5B42]/50 bg-[#FFFFFF] px-4 py-3 text-sm shadow-lg dark:border-[#7CD0A1]/50 dark:bg-[#231F1B]"
+          onClick={() => {
+            setUnlockedToast(null);
+            handleNavigate('logros');
+          }}
+          className="fixed bottom-4 left-4 right-4 z-50 flex items-center gap-3 rounded-2xl border border-accent-border bg-surface px-4 py-2.5 text-left text-sm shadow-xl sm:bottom-5 sm:left-auto sm:right-5 sm:min-w-[260px]"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1E5B42] text-[#FFFFFF] dark:bg-[#7CD0A1] dark:text-[#0E2016]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-on">
             <Award className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>
-            <p className="text-[11px] text-[#524C42] dark:text-[#BEB4A4]">
-              Logro completado
-            </p>
-            <p className="font-display font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
+            <p className="text-[11px] text-ink-muted">Logro completado · Ver</p>
+            <p className="font-display font-semibold text-ink">
               {unlockedToast}
             </p>
           </div>
-        </div>
+        </button>
       )}
 
-      <AchievementsModal
-        open={achievementsModalOpen}
-        stories={stories}
-        progress={progress}
-        onClose={() => setAchievementsModalOpen(false)}
-        onLogWords={handleLogWords}
-        onChangeDailyGoal={handleChangeDailyGoal}
+      <AppearanceSheet
+        open={appearanceOpen}
+        theme={theme}
+        accent={accent}
+        onChangeTheme={setTheme}
+        onChangeAccent={setAccent}
+        onClose={() => setAppearanceOpen(false)}
       />
 
       <NewStoryModal

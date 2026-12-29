@@ -1,5 +1,16 @@
 import { FormEvent, useState } from 'react';
-import { Check, Plus, X } from 'lucide-react';
+import {
+  Award,
+  BookOpen,
+  Check,
+  CheckCircle2,
+  Feather,
+  Flame,
+  GitBranch,
+  Network,
+  Plus,
+  Users,
+} from 'lucide-react';
 import { Story, WritingProgress } from '../types/story';
 import { getTodayKey } from '../utils/storage';
 
@@ -12,6 +23,17 @@ export interface AchievementItem {
   unit: string;
   unlocked: boolean;
 }
+
+const ACHIEVEMENT_ICONS: Record<string, typeof Award> = {
+  'first-story': BookOpen,
+  'first-character': Users,
+  'first-thread': Network,
+  'first-plot': GitBranch,
+  'words-100': Feather,
+  'words-500': Flame,
+  'chapter-done': CheckCircle2,
+  'web-5': Network,
+};
 
 export function computeAchievements(
   stories: Story[],
@@ -30,11 +52,18 @@ export function computeAchievements(
   );
 
   const totalStories = stories.length;
-  const totalCharacters = stories.reduce((sum, s) => sum + s.characters.length, 0);
-  const totalConnections = stories.reduce((sum, s) => sum + s.connections.length, 0);
+  const totalCharacters = stories.reduce(
+    (sum, s) => sum + s.characters.length,
+    0
+  );
+  const totalConnections = stories.reduce(
+    (sum, s) => sum + s.connections.length,
+    0
+  );
   const totalPlots = stories.reduce((sum, s) => sum + s.plots.length, 0);
   const writtenChapters = stories.reduce(
-    (sum, s) => sum + (s.chapters ?? []).filter((ch) => ch.status === 'Escrito').length,
+    (sum, s) =>
+      sum + (s.chapters ?? []).filter((ch) => ch.status === 'Escrito').length,
     0
   );
 
@@ -77,8 +106,8 @@ export function computeAchievements(
     },
     {
       id: 'words-100',
-      title: '100 palabras en un día',
-      description: 'Escribe o registra 100 palabras en una jornada.',
+      title: '100 palabras hoy',
+      description: 'Escribe o suma 100 palabras en un día.',
       current: Math.min(bestDayWords, 100),
       target: 100,
       unit: 'palabras',
@@ -86,8 +115,8 @@ export function computeAchievements(
     },
     {
       id: 'words-500',
-      title: '500 palabras en un día',
-      description: 'Llega a 500 palabras en una sola sesión o día.',
+      title: '500 palabras hoy',
+      description: 'Alcanza 500 palabras en una sola jornada.',
       current: Math.min(bestDayWords, 500),
       target: 500,
       unit: 'palabras',
@@ -105,7 +134,7 @@ export function computeAchievements(
     {
       id: 'web-5',
       title: 'Red en marcha',
-      description: 'Conecta cinco hilos entre tus personajes.',
+      description: 'Une cinco hilos entre tus personajes.',
       current: Math.min(totalConnections, 5),
       target: 5,
       unit: 'hilos',
@@ -121,23 +150,39 @@ export function computeAchievements(
   };
 }
 
-interface AchievementsContentProps {
+interface AchievementsViewProps {
   stories: Story[];
   progress: WritingProgress;
   onLogWords: (amount: number) => void;
   onChangeDailyGoal: (goal: number) => void;
-  compact?: boolean;
 }
 
-export function AchievementsContent({
+type AchievementFilter = 'todos' | 'completados' | 'pendientes';
+
+export function AchievementsView({
   stories,
   progress,
   onLogWords,
   onChangeDailyGoal,
-}: AchievementsContentProps) {
+}: AchievementsViewProps) {
   const [manualWords, setManualWords] = useState('');
-  const { items, todayWords, unlockedCount } = computeAchievements(stories, progress);
-  const goalPct = Math.min(100, Math.round((todayWords / progress.dailyGoal) * 100));
+  const [filter, setFilter] = useState<AchievementFilter>('todos');
+  const { items, todayWords, bestDayWords, unlockedCount } =
+    computeAchievements(stories, progress);
+
+  const goalPct = Math.min(
+    100,
+    Math.round((todayWords / progress.dailyGoal) * 100)
+  );
+  const ringRadius = 30;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - goalPct / 100);
+
+  const filteredItems = items.filter((item) => {
+    if (filter === 'completados') return item.unlocked;
+    if (filter === 'pendientes') return !item.unlocked;
+    return true;
+  });
 
   const handleLog = (e: FormEvent) => {
     e.preventDefault();
@@ -147,181 +192,243 @@ export function AchievementsContent({
     setManualWords('');
   };
 
+  const encouragement =
+    goalPct >= 100
+      ? '¡Cumpliste tu meta de hoy!'
+      : goalPct >= 50
+      ? 'Vas a mitad de camino, sigue así.'
+      : todayWords > 0
+      ? 'Buen comienzo, cada palabra suma.'
+      : 'Anota tus primeras palabras del día.';
+
   return (
-    <div className="space-y-6">
-      {/* Daily word counter & gentle manual log */}
-      <div className="rounded-2xl border border-[#CFC6B4] bg-[#FFFFFF] p-5 sm:p-6 dark:border-[#474036] dark:bg-[#231F1B]">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <p className="text-xs text-[#524C42] dark:text-[#BEB4A4]">
-              Meta de hoy
-            </p>
-            <p className="font-display mt-1 text-2xl font-semibold tabular-nums text-[#1B1916] dark:text-[#FAF6EE]">
+    <main className="mx-auto max-w-[1040px] px-4 pb-12 pt-5 sm:px-8 sm:pb-16 sm:pt-9">
+      {/* Compact Header */}
+      <div className="mb-5 sm:mb-7">
+        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          Logros de escritura
+        </h1>
+        <p className="mt-1 text-xs text-ink-muted sm:text-sm">
+          {encouragement}
+        </p>
+      </div>
+
+      {/* Friendly Daily Goal Card with Circular Progress Ring */}
+      <section className="rounded-2xl border border-line-soft bg-surface p-4 sm:p-6">
+        <div className="flex items-center gap-4">
+          <div className="relative flex h-[74px] w-[74px] shrink-0 items-center justify-center sm:h-[84px] sm:w-[84px]">
+            <svg
+              viewBox="0 0 72 72"
+              className="h-full w-full -rotate-90"
+              aria-hidden="true"
+            >
+              <circle
+                cx="36"
+                cy="36"
+                r={ringRadius}
+                fill="none"
+                stroke="var(--bg-sub)"
+                strokeWidth="6"
+              />
+              <circle
+                cx="36"
+                cy="36"
+                r={ringRadius}
+                fill="none"
+                stroke="var(--accent)"
+                strokeWidth="6"
+                strokeLinecap="round"
+                strokeDasharray={ringCircumference}
+                strokeDashoffset={ringOffset}
+                className="transition-all duration-300"
+              />
+            </svg>
+            <span className="font-mono absolute text-sm font-medium tabular-nums text-ink">
+              {goalPct}%
+            </span>
+          </div>
+
+          <div className="min-w-0 flex-1">
+            <p className="text-xs text-ink-muted">Hoy has escrito</p>
+            <p className="font-display mt-0.5 text-2xl font-semibold leading-tight tabular-nums text-ink sm:text-3xl">
               {todayWords}{' '}
-              <span className="font-sans text-sm font-normal text-[#524C42] dark:text-[#BEB4A4]">
+              <span className="font-sans text-xs font-normal text-ink-muted sm:text-sm">
                 / {progress.dailyGoal} palabras
               </span>
             </p>
+            <p className="mt-1 text-[11px] tabular-nums text-ink-muted sm:text-xs">
+              {unlockedCount}/{items.length} logros · Récord: {bestDayWords} pal.
+            </p>
+          </div>
+        </div>
+
+        {/* One-tap quick add + custom input */}
+        <div className="mt-4 flex flex-col gap-2.5 border-t border-line-soft pt-3.5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="mr-0.5 text-[11px] text-ink-muted">
+              Sumar rápido:
+            </span>
+            {[50, 100, 250].map((amount) => (
+              <button
+                key={amount}
+                type="button"
+                onClick={() => onLogWords(amount)}
+                className="font-mono min-h-[34px] rounded-lg border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium tabular-nums text-ink transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent-deep active:scale-95"
+              >
+                +{amount}
+              </button>
+            ))}
           </div>
 
-          <form onSubmit={handleLog} className="flex flex-wrap items-center gap-2">
+          <form onSubmit={handleLog} className="flex items-center gap-1.5">
             <input
               type="number"
               min={1}
               max={50000}
               value={manualWords}
               onChange={(e) => setManualWords(e.target.value)}
-              placeholder="Ej. 100"
+              placeholder="Otra cantidad"
               aria-label="Registrar palabras escritas hoy"
-              className="w-24 rounded-lg border border-[#C5BBAA] bg-[#FBF9F4] px-3 py-1.5 text-xs tabular-nums text-[#1B1916] focus:border-[#1E5B42] focus:outline-none dark:border-[#544B3F] dark:bg-[#161412] dark:text-[#FAF6EE]"
+              className="min-h-[36px] w-full flex-1 rounded-lg border border-line-input bg-recessed px-3 py-1 text-xs tabular-nums text-ink placeholder:text-ink-placeholder focus:border-accent focus:bg-surface focus:outline-none sm:w-28 sm:flex-none"
             />
             <button
               type="submit"
-              className="inline-flex items-center gap-1 whitespace-nowrap rounded-lg bg-[#1E5B42] px-3 py-1.5 text-xs font-medium text-[#FFFFFF] transition-colors hover:bg-[#154531] dark:bg-[#7CD0A1] dark:text-[#0E2016]"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-accent px-3 py-1 text-xs font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-95"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-              Sumar palabras
+              Sumar
             </button>
           </form>
         </div>
 
-        <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[#E6E0D3] dark:bg-[#332E27]">
-          <div
-            style={{ width: `${goalPct}%` }}
-            className="h-full rounded-full bg-[#1E5B42] transition-all duration-300 dark:bg-[#7CD0A1]"
-          />
-        </div>
-
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#524C42] dark:text-[#BEB4A4]">
-          <span className="tabular-nums">
-            {unlockedCount} de {items.length} logros completados
-          </span>
-          <div className="flex items-center gap-2">
-            <span>Meta diaria:</span>
-            {[100, 250, 500, 1000].map((g) => (
-              <button
-                key={g}
-                type="button"
-                onClick={() => onChangeDailyGoal(g)}
-                className={`font-mono rounded px-1.5 py-0.5 tabular-nums transition-colors ${
-                  progress.dailyGoal === g
-                    ? 'bg-[#1E5B42]/12 font-medium text-[#133D2B] dark:bg-[#7CD0A1]/20 dark:text-[#D1F2DF]'
-                    : 'hover:text-[#1B1916] dark:hover:text-[#FAF6EE]'
-                }`}
-              >
-                {g}
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Achievement Grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {items.map((item) => {
-          const pct = Math.min(100, Math.round((item.current / item.target) * 100));
-          return (
-            <article
-              key={item.id}
-              className={`rounded-xl border p-4 transition-colors ${
-                item.unlocked
-                  ? 'border-[#1E5B42]/50 bg-[#E6F1EB] dark:border-[#7CD0A1]/50 dark:bg-[#1C2F25]'
-                  : 'border-[#CFC6B4] bg-[#FFFFFF] dark:border-[#474036] dark:bg-[#231F1B]'
+        {/* Daily goal selector */}
+        <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px] text-ink-muted">
+          <span>Meta diaria:</span>
+          {[100, 250, 500, 1000].map((g) => (
+            <button
+              key={g}
+              type="button"
+              onClick={() => onChangeDailyGoal(g)}
+              className={`font-mono rounded-md px-2 py-0.5 tabular-nums transition-colors ${
+                progress.dailyGoal === g
+                  ? 'bg-accent-soft font-medium text-accent-deep'
+                  : 'hover:bg-sub hover:text-ink'
               }`}
             >
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="font-display text-base font-semibold leading-snug text-[#1B1916] dark:text-[#FAF6EE]">
-                  {item.title}
-                </h3>
-                <span
-                  aria-label={item.unlocked ? 'Completado' : 'En progreso'}
-                  className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                    item.unlocked
-                      ? 'bg-[#1E5B42] text-[#FFFFFF] dark:bg-[#7CD0A1] dark:text-[#0E2016]'
-                      : 'border border-[#BBAE9A] dark:border-[#5F5548]'
-                  }`}
-                >
-                  {item.unlocked && <Check className="h-3 w-3" />}
-                </span>
-              </div>
-              <p className="mt-1.5 text-xs leading-relaxed text-[#524C42] dark:text-[#BEB4A4]">
-                {item.description}
-              </p>
-              <div className="mt-3 flex items-center gap-2">
-                <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-[#DDD5C5] dark:bg-[#3A342C]">
-                  <div
-                    style={{ width: `${pct}%` }}
-                    className="h-full rounded-full bg-[#1E5B42] transition-all duration-300 dark:bg-[#7CD0A1]"
-                  />
-                </div>
-                <span className="font-mono text-[11px] tabular-nums text-[#524C42] dark:text-[#BEB4A4]">
-                  {item.current}/{item.target}
-                </span>
-              </div>
-            </article>
+              {g}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Filter Tabs */}
+      <div
+        role="group"
+        aria-label="Filtrar logros"
+        className="mt-5 flex items-center gap-1.5"
+      >
+        {(
+          [
+            { id: 'todos', label: `Todos (${items.length})` },
+            { id: 'completados', label: `Completados (${unlockedCount})` },
+            {
+              id: 'pendientes',
+              label: `Por lograr (${items.length - unlockedCount})`,
+            },
+          ] as { id: AchievementFilter; label: string }[]
+        ).map((tab) => {
+          const active = filter === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setFilter(tab.id)}
+              className={`min-h-[34px] shrink-0 whitespace-nowrap rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
+                active
+                  ? 'bg-accent text-accent-on'
+                  : 'text-ink-muted hover:bg-sub hover:text-ink'
+              }`}
+            >
+              {tab.label}
+            </button>
           );
         })}
       </div>
-    </div>
-  );
-}
 
-interface AchievementsModalProps {
-  open: boolean;
-  stories: Story[];
-  progress: WritingProgress;
-  onClose: () => void;
-  onLogWords: (amount: number) => void;
-  onChangeDailyGoal: (goal: number) => void;
-}
-
-export function AchievementsModal({
-  open,
-  stories,
-  progress,
-  onClose,
-  onLogWords,
-  onChangeDailyGoal,
-}: AchievementsModalProps) {
-  if (!open) return null;
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#12110F]/45 p-4 backdrop-blur-[2px] dark:bg-black/65"
-      role="dialog"
-      aria-modal="true"
-      onClick={onClose}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="studio-scroll max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#CFC6B4] bg-[#F2EEE5] p-6 shadow-xl sm:p-7 dark:border-[#474036] dark:bg-[#12110F]"
-      >
-        <div className="mb-5 flex items-start justify-between gap-4">
-          <div>
-            <h2 className="font-display text-2xl font-semibold text-[#1B1916] dark:text-[#FAF6EE]">
-              Logros de escritura
-            </h2>
-            <p className="mt-1 text-sm text-[#524C42] dark:text-[#BEB4A4]">
-              Pequeños pasos para celebrar tu constancia cada día.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Cerrar logros"
-            className="rounded-lg p-2 text-[#524C42] hover:bg-[#E6E0D3] dark:text-[#BEB4A4] dark:hover:bg-[#332E27]"
-          >
-            <X className="h-5 w-5" />
-          </button>
+      {/* Compact Friendly Grid (2 cols on mobile, 4 on desktop) */}
+      {filteredItems.length === 0 ? (
+        <div className="mt-4 rounded-2xl border border-dashed border-line-input bg-surface-soft px-5 py-8 text-center">
+          <p className="font-display text-base font-semibold text-ink">
+            {filter === 'completados'
+              ? 'Aún no has completado logros'
+              : '¡Completaste todos los logros!'}
+          </p>
+          <p className="mt-1 text-xs text-ink-muted">
+            {filter === 'completados'
+              ? 'Crea una historia o suma palabras para desbloquear el primero.'
+              : 'Disfruta escribiendo a tu ritmo.'}
+          </p>
         </div>
+      ) : (
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
+          {filteredItems.map((item) => {
+            const pct = Math.min(
+              100,
+              Math.round((item.current / item.target) * 100)
+            );
+            const Icon = ACHIEVEMENT_ICONS[item.id] ?? Award;
+            return (
+              <article
+                key={item.id}
+                className={`flex flex-col rounded-2xl border p-3.5 transition-colors sm:p-4 ${
+                  item.unlocked
+                    ? 'border-accent-border bg-accent-soft'
+                    : 'border-line-soft bg-surface'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2">
+                  <span
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
+                      item.unlocked
+                        ? 'bg-accent text-accent-on'
+                        : 'bg-sub text-ink-muted'
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
+                  {item.unlocked && (
+                    <span
+                      aria-label="Completado"
+                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-accent-on"
+                    >
+                      <Check className="h-3 w-3" aria-hidden="true" />
+                    </span>
+                  )}
+                </div>
 
-        <AchievementsContent
-          stories={stories}
-          progress={progress}
-          onLogWords={onLogWords}
-          onChangeDailyGoal={onChangeDailyGoal}
-        />
-      </div>
-    </div>
+                <h2 className="font-display mt-2.5 text-sm font-semibold leading-snug text-ink sm:text-base">
+                  {item.title}
+                </h2>
+                <p className="mt-1 flex-1 text-[11px] leading-relaxed text-ink-muted sm:text-xs">
+                  {item.description}
+                </p>
+
+                <div className="mt-3 flex items-center gap-2">
+                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-sub">
+                    <div
+                      style={{ width: `${pct}%` }}
+                      className="h-full rounded-full bg-accent transition-all duration-300"
+                    />
+                  </div>
+                  <span className="font-mono text-[10px] tabular-nums text-ink-muted sm:text-[11px]">
+                    {item.current}/{item.target}
+                  </span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+    </main>
   );
 }

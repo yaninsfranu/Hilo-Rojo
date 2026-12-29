@@ -2,19 +2,26 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Hilo Rojo — Estudio para escritores</title>
     <meta
       name="description"
-      content="Estudio literario interactivo para escritores: conecta personajes en una telaraña narrativa, organiza tramas principales y desarrolla cada historia con calma en modo claro u oscuro."
+      content="Estudio literario interactivo para escritores: conecta personajes en una telaraña narrativa, organiza tramas principales, personaliza tu paleta de colores y escríbelo incluso desde tu teléfono."
     />
     <meta property="og:title" content="Hilo Rojo — Estudio para escritores" />
     <meta
       property="og:description"
-      content="Conecta tus personajes como hilos sobre un tablero vivo, diseña tramas principales y escribe con claridad."
+      content="Conecta tus personajes como hilos sobre un tablero vivo, diseña tramas principales y escribe con calma desde cualquier pantalla."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#1D5C43" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Hilo Rojo" />
+    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -24,17 +31,19 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('hilo-rojo-theme');
-          if (saved === 'dark') {
+          var savedTheme = localStorage.getItem('hilo-rojo-theme');
+          if (savedTheme === 'dark') {
             document.documentElement.classList.add('dark');
-          } else if (saved === 'light') {
+          } else {
             document.documentElement.classList.remove('dark');
           }
+          var savedAccent = localStorage.getItem('hilo-rojo-accent') || 'bosque';
+          document.documentElement.setAttribute('data-accent', savedAccent);
         } catch (e) {}
       })();
     </script>
   </head>
-  <body class="bg-[#F2EEE5] text-[#1B1916] dark:bg-[#12110F] dark:text-[#FAF6EE] antialiased selection:bg-[#1E5B42]/15 selection:text-[#133D2B] dark:selection:bg-[#7CD0A1]/25 dark:selection:text-[#ECF5F0]">
+  <body class="antialiased">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
