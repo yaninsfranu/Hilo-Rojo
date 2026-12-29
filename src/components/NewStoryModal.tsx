@@ -17,7 +17,7 @@ interface NewStoryModalProps {
   }) => void;
 }
 
-const COVER_TONES = ['#2E5943', '#2F5569', '#635440', '#4D5933', '#6B4251'];
+const COVER_TONES = ['#1E3A66', '#4A3A1B', '#252B36', '#164234', '#1A3A52', '#4D2B1F'];
 
 export function pickCoverTone(seed: string): string {
   let hash = 0;
@@ -118,31 +118,29 @@ export function NewStoryModal({
   };
 
   const inputCls =
-    'mt-1.5 min-h-[46px] w-full rounded-xl border border-line-input bg-recessed px-3.5 py-2.5 text-base text-ink placeholder:text-ink-placeholder transition-colors focus:border-accent focus:bg-surface focus:outline-none sm:text-sm';
+    'mt-1.5 min-h-[44px] w-full rounded-[2px] border border-line-input bg-recessed px-3.5 py-2 text-base text-ink placeholder:text-ink-placeholder transition-colors focus:border-accent focus:outline-none sm:text-sm';
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/65 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="story-modal-title"
       onClick={onClose}
     >
       <div
-        className="studio-scroll max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-line bg-surface p-6 pb-safe shadow-2xl sm:rounded-2xl sm:p-7"
+        className="studio-scroll max-h-[92dvh] w-full max-w-lg overflow-y-auto rounded-none border border-line bg-surface p-6 pb-safe sm:rounded-[2px] sm:p-7"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line sm:hidden" />
-
-        <div className="flex items-start justify-between gap-4">
+        <div className="flex items-start justify-between gap-4 border-b border-line-soft pb-4">
           <div>
             <h2
               id="story-modal-title"
-              className="font-display text-2xl font-semibold tracking-tight text-ink"
+              className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl"
             >
               {editingStory ? 'Editar historia' : 'Nueva historia'}
             </h2>
-            <p className="mt-1 text-sm text-ink-muted">
+            <p className="mt-1 text-xs text-ink-muted sm:text-sm">
               {editingStory
                 ? 'Actualiza los datos principales de tu cuaderno.'
                 : 'Dale un nombre sencillo y una primera idea para empezar.'}
@@ -152,17 +150,17 @@ export function NewStoryModal({
             type="button"
             onClick={onClose}
             aria-label="Cerrar ventana"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-ink-muted transition-colors hover:bg-sub hover:text-ink"
+            className="flex h-9 w-9 items-center justify-center rounded-[2px] text-ink-muted transition-colors hover:bg-sub hover:text-ink"
           >
-            <X className="h-5 w-5" />
+            <X className="h-4 w-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-5 space-y-4">
           <div>
             <label
               htmlFor="story-title"
-              className="block text-sm font-medium text-ink"
+              className="block text-xs font-medium text-ink sm:text-sm"
             >
               Título
             </label>
@@ -182,7 +180,7 @@ export function NewStoryModal({
             <div>
               <label
                 htmlFor="story-genre"
-                className="block text-sm font-medium text-ink"
+                className="block text-xs font-medium text-ink sm:text-sm"
               >
                 Género
               </label>
@@ -203,7 +201,7 @@ export function NewStoryModal({
             <div>
               <label
                 htmlFor="story-status"
-                className="block text-sm font-medium text-ink"
+                className="block text-xs font-medium text-ink sm:text-sm"
               >
                 Estado
               </label>
@@ -225,7 +223,7 @@ export function NewStoryModal({
             <div>
               <label
                 htmlFor="story-custom-genre"
-                className="block text-sm font-medium text-ink"
+                className="block text-xs font-medium text-ink sm:text-sm"
               >
                 Escribe tu género
               </label>
@@ -245,7 +243,7 @@ export function NewStoryModal({
           <div>
             <label
               htmlFor="story-setting"
-              className="block text-sm font-medium text-ink"
+              className="block text-xs font-medium text-ink sm:text-sm"
             >
               Lugar y época{' '}
               <span className="font-normal text-ink-muted">(opcional)</span>
@@ -263,7 +261,7 @@ export function NewStoryModal({
           <div>
             <label
               htmlFor="story-logline"
-              className="block text-sm font-medium text-ink"
+              className="block text-xs font-medium text-ink sm:text-sm"
             >
               Idea principal{' '}
               <span className="font-normal text-ink-muted">(opcional)</span>
@@ -274,21 +272,21 @@ export function NewStoryModal({
               value={logline}
               onChange={(e) => setLogline(e.target.value)}
               placeholder="¿De qué trata tu historia o qué pregunta quieres explorar?"
-              className="mt-1.5 w-full resize-none rounded-xl border border-line-input bg-recessed px-3.5 py-2.5 text-base leading-relaxed text-ink placeholder:text-ink-placeholder transition-colors focus:border-accent focus:bg-surface focus:outline-none sm:text-sm"
+              className="mt-1.5 w-full resize-none rounded-[2px] border border-line-input bg-recessed px-3.5 py-2.5 text-base leading-relaxed text-ink placeholder:text-ink-placeholder transition-colors focus:border-accent focus:outline-none sm:text-sm"
             />
           </div>
 
-          <div className="flex flex-col-reverse gap-2.5 pt-3 sm:flex-row sm:items-center sm:justify-end sm:gap-3">
+          <div className="flex flex-col-reverse gap-2 pt-3 sm:flex-row sm:items-center sm:justify-end sm:gap-2.5">
             <button
               type="button"
               onClick={onClose}
-              className="min-h-[44px] rounded-xl px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-sub hover:text-ink"
+              className="min-h-[42px] rounded-[2px] px-4 py-2 text-sm font-medium text-ink-muted transition-colors hover:bg-sub hover:text-ink"
             >
               Cancelar
             </button>
             <button
               type="submit"
-              className="min-h-[46px] rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.99]"
+              className="min-h-[42px] rounded-[2px] bg-accent px-5 py-2 text-sm font-semibold text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.99]"
             >
               {editingStory ? 'Guardar cambios' : 'Crear historia'}
             </button>

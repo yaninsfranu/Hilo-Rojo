@@ -26,8 +26,8 @@ export default defineConfig(() => {
           short_name: 'Hilo Rojo',
           description:
             'Estudio literario interactivo para escritores con telaraña de personajes, tramas, capítulos y temas de color.',
-          theme_color: '#1D5C43',
-          background_color: '#F4F1EA',
+          theme_color: '#0B0E14',
+          background_color: '#0B0E14',
           display: 'standalone',
           orientation: 'portrait-primary',
           start_url: './',

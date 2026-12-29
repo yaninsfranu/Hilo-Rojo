@@ -18,7 +18,7 @@ function getInitials(name: string): string {
 export function AvatarPlate({
   name,
   image,
-  tone = '#4E6B5B',
+  tone = '#204073',
   size = 'md',
   className = '',
 }: AvatarPlateProps) {
@@ -34,7 +34,7 @@ export function AvatarPlate({
   if (image && !imgFailed) {
     return (
       <div
-        className={`${dims} relative shrink-0 overflow-hidden rounded-lg bg-[#CFC6B4] dark:bg-[#332E27] ${className}`}
+        className={`${dims} relative shrink-0 overflow-hidden rounded-[2px] border border-line-soft bg-sub ${className}`}
       >
         <img
           src={image}
@@ -51,7 +51,7 @@ export function AvatarPlate({
   return (
     <div
       style={{ backgroundColor: tone }}
-      className={`${dims} font-display relative flex shrink-0 select-none items-center justify-center rounded-lg font-medium tracking-tight text-[#F2EEE5] ${className}`}
+      className={`${dims} font-display relative flex shrink-0 select-none items-center justify-center rounded-[2px] border border-white/10 font-semibold tracking-tight text-[#F2F4F8] ${className}`}
       aria-hidden="true"
     >
       {getInitials(name)}

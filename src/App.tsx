@@ -371,8 +371,8 @@ export default function App() {
 
       {currentView !== 'telarana' && (
         <footer className="border-t border-line-soft py-5">
-          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-2 px-4 text-[11px] text-ink-muted sm:px-8 sm:text-xs">
-            <p className="font-display text-sm font-medium text-ink">
+          <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 text-[11px] text-ink-muted sm:px-8 sm:text-xs">
+            <p className="font-display text-sm font-semibold tracking-tight text-ink">
               Hilo Rojo
             </p>
             <p>Guardado automáticamente en este dispositivo.</p>
@@ -396,7 +396,7 @@ export default function App() {
 
       <OfflineIndicator />
 
-      {/* Subtle achievement toast */}
+      {/* Subtle editorial achievement toast */}
       {unlockedToast && (
         <button
           type="button"
@@ -405,9 +405,9 @@ export default function App() {
             setUnlockedToast(null);
             handleNavigate('logros');
           }}
-          className="fixed bottom-4 left-4 right-4 z-50 flex items-center gap-3 rounded-2xl border border-accent-border bg-surface px-4 py-2.5 text-left text-sm shadow-xl sm:bottom-5 sm:left-auto sm:right-5 sm:min-w-[260px]"
+          className="fixed bottom-4 left-4 right-4 z-50 flex items-center gap-3 rounded-[2px] border border-accent-border bg-surface px-4 py-3 text-left text-sm sm:bottom-5 sm:left-auto sm:right-5 sm:min-w-[272px]"
         >
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-accent-on">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] bg-accent text-accent-on">
             <Award className="h-4 w-4" aria-hidden="true" />
           </span>
           <div>

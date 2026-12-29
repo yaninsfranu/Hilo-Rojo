@@ -1,43 +1,43 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="dark" data-accent="cobalto">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Hilo Rojo — Estudio para escritores</title>
     <meta
       name="description"
-      content="Estudio literario interactivo para escritores: conecta personajes en una telaraña narrativa, organiza tramas principales, personaliza tu paleta de colores y escríbelo incluso desde tu teléfono."
+      content="Estudio literario minimalista para escritores: conecta personajes en una telaraña narrativa, organiza tramas principales, personaliza tu paleta y escribe desde cualquier dispositivo."
     />
     <meta property="og:title" content="Hilo Rojo — Estudio para escritores" />
     <meta
       property="og:description"
-      content="Conecta tus personajes como hilos sobre un tablero vivo, diseña tramas principales y escribe con calma desde cualquier pantalla."
+      content="Estudio oscuro minimalista para conectar personajes, tramas y capítulos con total concentración."
     />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#1D5C43" />
+    <meta name="theme-color" content="#0B0E14" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Hilo Rojo" />
     <link rel="icon" type="image/svg+xml" href="./icon.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
     <script>
       (function () {
         try {
-          var savedTheme = localStorage.getItem('hilo-rojo-theme');
-          if (savedTheme === 'dark') {
-            document.documentElement.classList.add('dark');
-          } else {
+          var savedTheme = localStorage.getItem('hilo-rojo-theme-v2');
+          if (savedTheme === 'light') {
             document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
           }
-          var savedAccent = localStorage.getItem('hilo-rojo-accent') || 'bosque';
+          var savedAccent = localStorage.getItem('hilo-rojo-accent-v2') || 'cobalto';
           document.documentElement.setAttribute('data-accent', savedAccent);
         } catch (e) {}
       })();

@@ -44,9 +44,9 @@ export function WorkspaceBar({
   }
 
   return (
-    <div className="border-b border-line-soft bg-sub/70">
-      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-2 px-3.5 py-1.5 sm:gap-3 sm:px-8 sm:py-2">
-        <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2.5">
+    <div className="border-b border-line-soft bg-surface-soft">
+      <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-2 px-4 py-1.5 sm:gap-3 sm:px-8 sm:py-2">
+        <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
           <label htmlFor="story-switcher" className="sr-only">
             Historia activa
           </label>
@@ -54,7 +54,7 @@ export function WorkspaceBar({
             id="story-switcher"
             value={activeStory!.id}
             onChange={(e) => onSelectStory(e.target.value)}
-            className="font-display max-w-[180px] truncate rounded-lg border border-line-input bg-surface px-2.5 py-1 text-xs font-medium text-ink transition-colors focus:border-accent focus:outline-none sm:max-w-[280px] sm:py-1.5 sm:text-sm"
+            className="font-display max-w-[180px] truncate rounded-[2px] border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink transition-colors focus:border-accent focus:outline-none sm:max-w-[280px] sm:py-1.5 sm:text-sm"
           >
             {stories.map((story) => (
               <option key={story.id} value={story.id}>
@@ -70,7 +70,7 @@ export function WorkspaceBar({
             onClick={onEditStory}
             title="Editar ficha de la historia"
             aria-label="Editar ficha de la historia"
-            className="inline-flex min-h-[32px] shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium text-ink-muted transition-colors hover:bg-surface hover:text-ink"
+            className="inline-flex min-h-[32px] shrink-0 items-center gap-1 whitespace-nowrap rounded-[2px] px-2 py-1 text-xs font-medium text-ink-muted transition-colors hover:bg-sub hover:text-ink"
           >
             <PencilLine className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden sm:inline">Editar</span>
@@ -83,7 +83,7 @@ export function WorkspaceBar({
             onClick={onExportMarkdown}
             title="Exportar historia"
             aria-label="Exportar historia"
-            className="inline-flex min-h-[32px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line-input bg-surface px-2.5 py-1 text-xs font-medium text-ink-control transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex min-h-[32px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink-control transition-colors hover:border-accent hover:text-accent"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
             <span className="hidden md:inline">Exportar</span>
@@ -94,11 +94,11 @@ export function WorkspaceBar({
             onClick={onOpenAppearance}
             title="Cambiar colores y estilo"
             aria-label="Cambiar colores y estilo"
-            className="inline-flex min-h-[32px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line-input bg-surface px-2 py-1 text-xs font-medium text-ink-control transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex min-h-[32px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink-control transition-colors hover:border-accent hover:text-accent"
           >
             <span
               aria-hidden="true"
-              className="h-3 w-3 rounded-full border border-black/15"
+              className="h-2.5 w-2.5 rounded-[1px] border border-white/15"
               style={{ backgroundColor: swatch }}
             />
             <Palette className="h-3.5 w-3.5 sm:hidden" aria-hidden="true" />
@@ -111,7 +111,7 @@ export function WorkspaceBar({
             aria-label={
               theme === 'dark' ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
             }
-            className="inline-flex min-h-[32px] min-w-[32px] shrink-0 items-center justify-center rounded-lg border border-line-input bg-surface text-ink-control transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex min-h-[32px] min-w-[32px] shrink-0 items-center justify-center rounded-[2px] border border-line-input bg-recessed text-ink-control transition-colors hover:border-accent hover:text-accent"
           >
             {theme === 'dark' ? (
               <Sun className="h-3.5 w-3.5" aria-hidden="true" />

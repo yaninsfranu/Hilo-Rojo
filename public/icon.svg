@@ -1,19 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-  <rect width="512" height="512" rx="112" fill="#1E5B42"/>
-  <rect x="28" y="28" width="456" height="456" rx="88" fill="none" stroke="#FAF6EE" stroke-opacity="0.16" stroke-width="4"/>
-  <!-- Stylized notebook page -->
-  <path d="M150 132 C150 118 161 108 175 108 L337 108 C351 108 362 118 362 132 L362 380 C362 394 351 404 337 404 L175 404 C161 404 150 394 150 380 Z" fill="#FAF6EE"/>
-  <!-- Spine crease -->
-  <line x1="194" y1="108" x2="194" y2="404" stroke="#DDD5C6" stroke-width="5"/>
-  <!-- Subtle writing lines -->
-  <line x1="218" y1="176" x2="326" y2="176" stroke="#CFC6B4" stroke-width="8" stroke-linecap="round"/>
-  <line x1="218" y1="214" x2="306" y2="214" stroke="#CFC6B4" stroke-width="8" stroke-linecap="round"/>
-  <line x1="218" y1="322" x2="320" y2="322" stroke="#CFC6B4" stroke-width="8" stroke-linecap="round"/>
-  <line x1="218" y1="358" x2="290" y2="358" stroke="#CFC6B4" stroke-width="8" stroke-linecap="round"/>
-  <!-- Connecting red thread & pins (Hilo Rojo motif) -->
-  <path d="M214 276 C246 218 290 318 330 246" fill="none" stroke="#C84B31" stroke-width="11" stroke-linecap="round"/>
-  <circle cx="214" cy="276" r="14" fill="#C84B31"/>
-  <circle cx="214" cy="276" r="5" fill="#FAF6EE"/>
-  <circle cx="330" cy="246" r="14" fill="#C84B31"/>
-  <circle cx="330" cy="246" r="5" fill="#FAF6EE"/>
+  <rect width="512" height="512" fill="#0B0E14"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#2A3344" stroke-width="4"/>
+  <!-- Editorial square page motif -->
+  <rect x="148" y="112" width="216" height="288" fill="#141923" stroke="#343F54" stroke-width="4"/>
+  <line x1="184" y1="168" x2="328" y2="168" stroke="#4F5E78" stroke-width="6"/>
+  <line x1="184" y1="204" x2="296" y2="204" stroke="#4F5E78" stroke-width="6"/>
+  <line x1="184" y1="316" x2="318" y2="316" stroke="#3A465C" stroke-width="6"/>
+  <line x1="184" y1="350" x2="274" y2="350" stroke="#3A465C" stroke-width="6"/>
+  <!-- Precision cobalt thread & nodes -->
+  <path d="M196 266 C236 218 278 302 318 246" fill="none" stroke="#4C8DFF" stroke-width="9"/>
+  <rect x="184" y="254" width="24" height="24" fill="#D4A84F"/>
+  <rect x="306" y="234" width="24" height="24" fill="#4C8DFF"/>
 </svg>

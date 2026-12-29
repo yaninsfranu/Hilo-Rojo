@@ -1,5 +1,5 @@
 import { Story, StoryPrompt } from '../types/story';
-import heroBoardImage from '../assets/images/cozy_writer_desk_1798477746332.jpg';
+import heroBoardImage from '../assets/images/obsidian_studio_desk_1798566207630.jpg';
 
 export const HERO_BOARD_IMAGE = heroBoardImage;
 

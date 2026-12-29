@@ -9,12 +9,12 @@ export type AppView =
 export type ThemeMode = 'light' | 'dark';
 
 export type AccentPaletteId =
-  | 'bosque'
-  | 'oceano'
-  | 'terracota'
-  | 'ciruela'
-  | 'ambar'
-  | 'rosa';
+  | 'cobalto'
+  | 'oro'
+  | 'grafito'
+  | 'esmeralda'
+  | 'zafiro'
+  | 'cobre';
 
 export interface AccentPaletteMeta {
   id: AccentPaletteId;
@@ -27,52 +27,52 @@ export interface AccentPaletteMeta {
 
 export const ACCENT_PALETTES: AccentPaletteMeta[] = [
   {
-    id: 'bosque',
-    name: 'Bosque',
-    swatchLight: '#1D5C43',
-    swatchDark: '#7DD3A6',
-    bgPreviewLight: '#F4F1EA',
-    bgPreviewDark: '#121210',
+    id: 'cobalto',
+    name: 'Cobalto',
+    swatchLight: '#1F5FD1',
+    swatchDark: '#4C8DFF',
+    bgPreviewLight: '#F5F7FA',
+    bgPreviewDark: '#0B0E14',
   },
   {
-    id: 'oceano',
-    name: 'Océano',
-    swatchLight: '#1D5682',
-    swatchDark: '#7EC3F0',
-    bgPreviewLight: '#EEF3F7',
-    bgPreviewDark: '#0F1419',
+    id: 'oro',
+    name: 'Oro',
+    swatchLight: '#8A6518',
+    swatchDark: '#D4A84F',
+    bgPreviewLight: '#F7F6F2',
+    bgPreviewDark: '#0D0C0B',
   },
   {
-    id: 'terracota',
-    name: 'Terracota',
-    swatchLight: '#A63D20',
-    swatchDark: '#F29B7C',
-    bgPreviewLight: '#F7EFE9',
-    bgPreviewDark: '#16110E',
+    id: 'grafito',
+    name: 'Grafito',
+    swatchLight: '#1A1D24',
+    swatchDark: '#E4E8F0',
+    bgPreviewLight: '#F6F6F7',
+    bgPreviewDark: '#0C0D10',
   },
   {
-    id: 'ciruela',
-    name: 'Ciruela',
-    swatchLight: '#6C3568',
-    swatchDark: '#DAA0D7',
-    bgPreviewLight: '#F4EFF5',
-    bgPreviewDark: '#151017',
+    id: 'esmeralda',
+    name: 'Esmeralda',
+    swatchLight: '#136F4E',
+    swatchDark: '#34C78F',
+    bgPreviewLight: '#F3F7F6',
+    bgPreviewDark: '#0A100F',
   },
   {
-    id: 'ambar',
-    name: 'Ámbar',
-    swatchLight: '#8F560C',
-    swatchDark: '#F0BC65',
-    bgPreviewLight: '#F7F2E6',
-    bgPreviewDark: '#15120C',
+    id: 'zafiro',
+    name: 'Zafiro',
+    swatchLight: '#16618F',
+    swatchDark: '#56B4E9',
+    bgPreviewLight: '#F3F6FA',
+    bgPreviewDark: '#0A0F16',
   },
   {
-    id: 'rosa',
-    name: 'Rosa',
-    swatchLight: '#9B3353',
-    swatchDark: '#EEA0B9',
-    bgPreviewLight: '#F7EFF2',
-    bgPreviewDark: '#161013',
+    id: 'cobre',
+    name: 'Cobre',
+    swatchLight: '#9B4721',
+    swatchDark: '#E0865A',
+    bgPreviewLight: '#F7F4F2',
+    bgPreviewDark: '#100C0B',
   },
 ];
 
@@ -165,16 +165,16 @@ export interface Connection {
 export type ThreadLineStyle = 'solid' | 'dashed' | 'dotted';
 
 export const THREAD_COLOR_PRESETS: { name: string; hex: string }[] = [
-  { name: 'Salvia', hex: '#1E5B42' },
-  { name: 'Río', hex: '#255B7A' },
-  { name: 'Arcilla', hex: '#A23B22' },
-  { name: 'Ocre', hex: '#9A5B12' },
-  { name: 'Rosa seco', hex: '#9E3E59' },
-  { name: 'Ciruela', hex: '#6B3E63' },
-  { name: 'Oliva', hex: '#4E5E2A' },
-  { name: 'Cacao', hex: '#5C402D' },
-  { name: 'Índigo', hex: '#374B7D' },
-  { name: 'Piedra', hex: '#524C42' },
+  { name: 'Cobalto', hex: '#4C8DFF' },
+  { name: 'Oro', hex: '#D4A84F' },
+  { name: 'Esmeralda', hex: '#34C78F' },
+  { name: 'Coral', hex: '#E0705A' },
+  { name: 'Zafiro', hex: '#56B4E9' },
+  { name: 'Amatista', hex: '#A586E8' },
+  { name: 'Rosa', hex: '#DC7298' },
+  { name: 'Cobre', hex: '#D68956' },
+  { name: 'Plata', hex: '#9AA3B5' },
+  { name: 'Marfil', hex: '#DCD8CE' },
 ];
 
 export interface PlotBeat {
@@ -245,34 +245,34 @@ export const RELATION_META: Record<
 > = {
   alianza: {
     label: 'Amistad',
-    lightColor: '#1E5B42',
-    darkColor: '#7CD0A1',
+    lightColor: '#1F5FD1',
+    darkColor: '#4C8DFF',
   },
   familia: {
     label: 'Familia',
-    lightColor: '#255B7A',
-    darkColor: '#7AC0E0',
+    lightColor: '#136F4E',
+    darkColor: '#34C78F',
   },
   amor: {
     label: 'Afecto',
     lightColor: '#9E3E59',
-    darkColor: '#E392A7',
+    darkColor: '#DC7298',
   },
   tension: {
     label: 'Conflicto',
-    lightColor: '#A23B22',
-    darkColor: '#EC8F75',
+    lightColor: '#9B4721',
+    darkColor: '#E0705A',
   },
   secreto: {
     label: 'Secreto',
-    lightColor: '#9A5B12',
-    darkColor: '#ECB361',
+    lightColor: '#8A6518',
+    darkColor: '#D4A84F',
     dash: '6 5',
   },
   deuda: {
     label: 'Vínculo',
-    lightColor: '#524C42',
-    darkColor: '#C2B8A8',
+    lightColor: '#505B6E',
+    darkColor: '#9AA3B5',
     dash: '3 4',
   },
 };
@@ -311,10 +311,10 @@ export const STORY_GENRES = [
 ];
 
 export const AVATAR_TONES = [
-  { id: 'sage', bg: '#2E5943', text: '#FAF6EE' },
-  { id: 'river', bg: '#2F5569', text: '#F4F8FA' },
-  { id: 'clay', bg: '#854B31', text: '#FCF7F2' },
-  { id: 'olive', bg: '#4D5933', text: '#F8F7F0' },
-  { id: 'plum', bg: '#6B4251', text: '#FBF4F7' },
-  { id: 'sand', bg: '#635440', text: '#FAF6EE' },
+  { id: 'cobalto', bg: '#204073', text: '#F2F4F8' },
+  { id: 'oro', bg: '#5E4B22', text: '#F7F4EA' },
+  { id: 'grafito', bg: '#2B3240', text: '#F2F4F8' },
+  { id: 'esmeralda', bg: '#1B4D3D', text: '#EEF7F4' },
+  { id: 'zafiro', bg: '#1E4663', text: '#EFF6FC' },
+  { id: 'cobre', bg: '#593324', text: '#F7F0EC' },
 ];

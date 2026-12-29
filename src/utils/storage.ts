@@ -10,8 +10,8 @@ import {
 
 const STORIES_KEY = 'hilo-rojo-stories-v2';
 const ACTIVE_STORY_KEY = 'hilo-rojo-active-story-v2';
-const THEME_KEY = 'hilo-rojo-theme';
-const ACCENT_KEY = 'hilo-rojo-accent';
+const THEME_KEY = 'hilo-rojo-theme-v2';
+const ACCENT_KEY = 'hilo-rojo-accent-v2';
 const PROGRESS_KEY = 'hilo-rojo-progress-v1';
 
 export function getTodayKey(): string {
@@ -102,7 +102,7 @@ export function loadTheme(): ThemeMode {
   } catch {
     // ignore
   }
-  return 'light';
+  return 'dark';
 }
 
 export function saveTheme(mode: ThemeMode): void {
@@ -128,7 +128,7 @@ export function loadAccent(): AccentPaletteId {
   } catch {
     // ignore
   }
-  return 'bosque';
+  return 'cobalto';
 }
 
 export function saveAccent(accent: AccentPaletteId, mode?: ThemeMode): void {

@@ -13,7 +13,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
   if (isInstalled) {
     if (variant === 'full') {
       return (
-        <div className="flex items-center gap-2.5 rounded-xl border border-accent-border bg-accent-soft px-3.5 py-2.5 text-xs font-medium text-accent-deep">
+        <div className="flex items-center gap-2.5 rounded-[2px] border border-accent-border bg-accent-soft px-3.5 py-2.5 text-xs font-medium text-accent-deep">
           <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Ya está instalada en este dispositivo.</span>
         </div>
@@ -36,7 +36,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
         <button
           type="button"
           onClick={handleClick}
-          className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-accent px-4 py-2.5 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.99]"
+          className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[2px] bg-accent px-4 py-2.5 text-sm font-semibold text-accent-on transition-colors hover:bg-accent-hover active:scale-[0.99]"
         >
           <Download className="h-4 w-4" aria-hidden="true" />
           {isInstallable
@@ -48,7 +48,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
           type="button"
           onClick={handleClick}
           title="Instalar Hilo Rojo"
-          className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-line-input bg-surface px-2.5 py-1 text-xs font-medium text-ink-control transition-colors hover:border-accent hover:text-accent"
+          className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink-control transition-colors hover:border-accent hover:text-accent"
         >
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
           <span className="hidden md:inline">Instalar</span>
@@ -57,7 +57,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
 
       {showGuide && (
         <div
-          className="fixed inset-0 z-[70] flex items-end justify-center bg-black/50 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
+          className="fixed inset-0 z-[70] flex items-end justify-center bg-black/65 p-0 backdrop-blur-[2px] sm:items-center sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="pwa-guide-title"
@@ -65,14 +65,13 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-sm rounded-t-3xl border border-line bg-surface p-6 pb-safe shadow-2xl sm:rounded-2xl"
+            className="w-full max-w-sm rounded-none border border-line bg-surface p-6 pb-safe sm:rounded-[2px]"
           >
-            <div className="mx-auto mb-4 h-1 w-10 rounded-full bg-line sm:hidden" />
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3
                   id="pwa-guide-title"
-                  className="font-display text-xl font-semibold text-ink"
+                  className="font-display text-lg font-semibold text-ink sm:text-xl"
                 >
                   Instalar Hilo Rojo
                 </h3>
@@ -84,7 +83,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
                 type="button"
                 onClick={() => setShowGuide(false)}
                 aria-label="Cerrar guía de instalación"
-                className="flex h-9 w-9 items-center justify-center rounded-full text-ink-muted hover:bg-sub hover:text-ink"
+                className="flex h-9 w-9 items-center justify-center rounded-[2px] text-ink-muted hover:bg-sub hover:text-ink"
               >
                 <X className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -93,7 +92,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
             {isIOS ? (
               <ol className="mt-5 space-y-3 text-sm text-ink-body">
                 <li className="flex items-start gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-xs font-medium text-accent-deep">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-accent-border bg-accent-soft font-mono text-xs font-medium text-accent-deep">
                     1
                   </span>
                   <span>
@@ -105,7 +104,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-xs font-medium text-accent-deep">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-accent-border bg-accent-soft font-mono text-xs font-medium text-accent-deep">
                     2
                   </span>
                   <span>
@@ -117,7 +116,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-xs font-medium text-accent-deep">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-accent-border bg-accent-soft font-mono text-xs font-medium text-accent-deep">
                     3
                   </span>
                   <span>
@@ -128,7 +127,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
             ) : (
               <ol className="mt-5 space-y-3 text-sm text-ink-body">
                 <li className="flex items-start gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-xs font-medium text-accent-deep">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-accent-border bg-accent-soft font-mono text-xs font-medium text-accent-deep">
                     1
                   </span>
                   <span>
@@ -136,7 +135,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-xs font-medium text-accent-deep">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-accent-border bg-accent-soft font-mono text-xs font-medium text-accent-deep">
                     2
                   </span>
                   <span>
@@ -152,7 +151,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
                   </span>
                 </li>
                 <li className="flex items-start gap-3">
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft font-mono text-xs font-medium text-accent-deep">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-accent-border bg-accent-soft font-mono text-xs font-medium text-accent-deep">
                     3
                   </span>
                   <span>
@@ -165,7 +164,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
             <button
               type="button"
               onClick={() => setShowGuide(false)}
-              className="mt-6 min-h-[44px] w-full rounded-xl bg-sub px-4 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-line"
+              className="mt-6 min-h-[42px] w-full rounded-[2px] border border-line bg-recessed px-4 py-2 text-sm font-medium text-ink transition-colors hover:bg-sub"
             >
               Entendido
             </button>
@@ -183,7 +182,7 @@ export function OfflineIndicator() {
   return (
     <div
       role="status"
-      className="fixed bottom-4 left-4 right-4 z-50 flex items-center justify-center gap-2 rounded-xl border border-accent-border bg-surface px-4 py-2.5 text-xs font-medium text-ink shadow-lg sm:bottom-5 sm:left-5 sm:right-auto"
+      className="fixed bottom-4 left-4 right-4 z-50 flex items-center justify-center gap-2 rounded-[2px] border border-accent-border bg-surface px-4 py-2.5 text-xs font-medium text-ink sm:bottom-5 sm:left-5 sm:right-auto"
     >
       <WifiOff className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
       <span>Sin conexión · tus cambios se guardan en este dispositivo.</span>

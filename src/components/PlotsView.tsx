@@ -81,11 +81,11 @@ function TensionCurveChart({
     ACCENT_PALETTES.find((p) => p.id === accentId) ?? ACCENT_PALETTES[0];
   const accent = theme === 'dark' ? palette.swatchDark : palette.swatchLight;
   const gridColor =
-    theme === 'dark' ? 'rgba(250,246,238,0.16)' : 'rgba(44,39,32,0.16)';
-  const labelColor = theme === 'dark' ? '#BEB4A4' : '#524C42';
+    theme === 'dark' ? 'rgba(242,244,248,0.12)' : 'rgba(15,20,30,0.14)';
+  const labelColor = theme === 'dark' ? '#98A2B5' : '#505B6E';
 
   return (
-    <div className="rounded-xl border border-line bg-recessed p-4">
+    <div className="border border-line-soft bg-recessed p-4">
       <div className="mb-2 flex items-center justify-between text-xs text-ink-muted">
         <span>Ritmo de la trama</span>
         <span className="font-mono tabular-nums">1 – 10</span>
@@ -266,21 +266,21 @@ export function PlotsView({
   };
 
   return (
-    <main className="mx-auto max-w-[1280px] px-5 pb-20 pt-8 sm:px-8 sm:pt-10">
-      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-6">
+    <main className="mx-auto max-w-[1280px] px-4 pb-20 pt-6 sm:px-8 sm:pt-9">
+      <div className="flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
         <div>
-          <h1 className="font-display text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+          <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             Tramas principales
           </h1>
-          <p className="mt-1.5 max-w-[54ch] text-sm text-ink-muted">
-            Organiza las líneas de tu historia, anota pistas y ordena tus escenas con calma.
+          <p className="mt-1 max-w-[54ch] text-xs text-ink-muted sm:text-sm">
+            Organiza las líneas de tu historia, anota pistas y ordena tus escenas con claridad.
           </p>
         </div>
 
         <button
           type="button"
           onClick={handleAddPlot}
-          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-on transition-colors hover:bg-accent-hover"
+          className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] bg-accent px-4 py-2 text-xs font-semibold text-accent-on transition-colors hover:bg-accent-hover sm:text-sm"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           Nueva trama
@@ -288,25 +288,25 @@ export function PlotsView({
       </div>
 
       {story.plots.length === 0 ? (
-        <div className="mt-10 rounded-2xl border border-dashed border-line-input bg-recessed px-6 py-14 text-center">
-          <h2 className="font-display text-2xl font-semibold text-ink">
+        <div className="mt-8 border border-dashed border-line-input bg-surface-soft px-6 py-12 text-center">
+          <h2 className="font-display text-lg font-semibold text-ink sm:text-xl">
             Aún no hay tramas en esta historia
           </h2>
-          <p className="mt-2 text-sm text-ink-muted">
+          <p className="mt-2 text-xs text-ink-muted sm:text-sm">
             Empieza con una pregunta sencilla y añade las escenas que la van desarrollando.
           </p>
           <button
             type="button"
             onClick={handleAddPlot}
-            className="mt-5 inline-flex items-center gap-1.5 rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-on hover:bg-accent-hover"
+            className="mt-5 inline-flex min-h-[40px] items-center gap-1.5 rounded-[2px] bg-accent px-4 py-2 text-xs font-semibold text-accent-on hover:bg-accent-hover sm:text-sm"
           >
             <Plus className="h-4 w-4" />
             Crear primera trama
           </button>
         </div>
       ) : (
-        <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
-          <aside className="space-y-3 lg:col-span-4">
+        <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <aside className="space-y-2 lg:col-span-4">
             {story.plots.map((plot, index) => {
               const active = plot.id === activePlot?.id;
               const doneCount = plot.beats.filter((b) => b.completed).length;
@@ -315,10 +315,10 @@ export function PlotsView({
                   key={plot.id}
                   type="button"
                   onClick={() => setSelectedPlotId(plot.id)}
-                  className={`w-full rounded-xl border p-4 text-left transition-colors ${
+                  className={`w-full rounded-[2px] border p-4 text-left transition-colors ${
                     active
-                      ? 'border-accent bg-surface  '
-                      : 'border-line bg-recessed hover:border-line-input hover:bg-surface    '
+                      ? 'border-accent bg-surface'
+                      : 'border-line-soft bg-recessed hover:border-line-input hover:bg-surface'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2 text-xs text-ink-muted">
@@ -332,7 +332,7 @@ export function PlotsView({
                       {doneCount}/{plot.beats.length}
                     </span>
                   </div>
-                  <h2 className="font-display mt-1.5 text-lg font-semibold leading-snug text-ink">
+                  <h2 className="font-display mt-1.5 text-base font-semibold leading-snug tracking-tight text-ink sm:text-lg">
                     {plot.title}
                   </h2>
                 </button>
@@ -342,7 +342,7 @@ export function PlotsView({
 
           {activePlot && (
             <section className="space-y-6 lg:col-span-8">
-              <div className="rounded-2xl border border-line bg-surface p-6 sm:p-7">
+              <div className="border border-line-soft bg-surface p-5 sm:p-7">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="min-w-0 flex-1">
                     <input
@@ -352,9 +352,9 @@ export function PlotsView({
                       onChange={(e) =>
                         updatePlot(activePlot.id, { title: e.target.value })
                       }
-                      className="font-display w-full bg-transparent text-2xl font-semibold tracking-tight text-ink focus:outline-none sm:text-3xl"
+                      className="font-display w-full bg-transparent text-2xl font-bold tracking-tight text-ink focus:outline-none sm:text-3xl"
                     />
-                    <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <div className="mt-3 flex flex-wrap items-center gap-2.5">
                       <select
                         aria-label="Categoría"
                         value={activePlot.category}
@@ -363,7 +363,7 @@ export function PlotsView({
                             category: e.target.value as PlotCategory,
                           })
                         }
-                        className="rounded-md border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink focus:border-accent focus:outline-none"
+                        className="rounded-[2px] border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink focus:border-accent focus:outline-none"
                       >
                         {PLOT_CATEGORIES.map((cat) => (
                           <option key={cat} value={cat}>
@@ -380,7 +380,7 @@ export function PlotsView({
                             status: e.target.value as PlotArc['status'],
                           })
                         }
-                        className="rounded-md border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink focus:border-accent focus:outline-none"
+                        className="rounded-[2px] border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink focus:border-accent focus:outline-none"
                       >
                         <option value="Activa">Activa</option>
                         <option value="En pausa">En pausa</option>
@@ -408,7 +408,7 @@ export function PlotsView({
                       }))
                     }
                     aria-label="Eliminar trama"
-                    className="rounded-lg p-2 text-ink-placeholder transition-colors hover:bg-sub hover:text-[#A23B22] dark:hover:text-[#EC8F75]"
+                    className="rounded-[2px] p-2 text-ink-placeholder transition-colors hover:bg-sub hover:text-[#E0705A]"
                   >
                     <Trash2 className="h-4 w-4" />
                   </button>
@@ -426,7 +426,7 @@ export function PlotsView({
                         updatePlot(activePlot.id, { question: e.target.value })
                       }
                       placeholder="¿Qué quieres descubrir o resolver en esta línea?"
-                      className="mt-1 w-full rounded-lg border border-line-input bg-recessed px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none"
+                      className="mt-1 w-full rounded-[2px] border border-line-input bg-recessed px-3.5 py-2 text-sm text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
                   <div>
@@ -440,7 +440,7 @@ export function PlotsView({
                         updatePlot(activePlot.id, { summary: e.target.value })
                       }
                       placeholder="Resume brevemente hacia dónde camina esta trama."
-                      className="mt-1 w-full resize-none rounded-lg border border-line-input bg-recessed p-3 text-sm leading-relaxed text-ink focus:border-accent focus:outline-none"
+                      className="mt-1 w-full resize-none rounded-[2px] border border-line-input bg-recessed p-3 text-sm leading-relaxed text-ink focus:border-accent focus:outline-none"
                     />
                   </div>
 
@@ -449,7 +449,7 @@ export function PlotsView({
                       <p className="text-xs font-medium text-ink-muted">
                         Personajes implicados
                       </p>
-                      <div className="mt-2 flex flex-wrap gap-2">
+                      <div className="mt-2 flex flex-wrap gap-1.5">
                         {story.characters.map((c) => {
                           const selected = activePlot.characterIds.includes(c.id);
                           return (
@@ -459,10 +459,10 @@ export function PlotsView({
                               onClick={() =>
                                 toggleCharacterInPlot(activePlot, c.id)
                               }
-                              className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
+                              className={`inline-flex items-center gap-1.5 rounded-[2px] border px-2.5 py-1 text-xs font-medium transition-colors ${
                                 selected
-                                  ? 'border-accent bg-accent/10 text-accent-deep   '
-                                  : 'border-line-input text-ink-muted hover:border-[#968A76]  '
+                                  ? 'border-accent-border bg-accent-soft text-accent-deep'
+                                  : 'border-line-input text-ink-muted hover:border-line hover:text-ink'
                               }`}
                             >
                               {selected && (
@@ -482,13 +482,13 @@ export function PlotsView({
 
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display text-xl font-semibold text-ink">
+                  <h3 className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
                     Escenas ({activePlot.beats.length})
                   </h3>
                   <button
                     type="button"
                     onClick={() => handleAddBeat(activePlot)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-line-input bg-surface px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
+                    className="inline-flex items-center gap-1.5 rounded-[2px] border border-line-input bg-recessed px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:border-accent hover:text-accent"
                   >
                     <Plus className="h-3.5 w-3.5" aria-hidden="true" />
                     Añadir escena
@@ -499,10 +499,10 @@ export function PlotsView({
                   {activePlot.beats.map((beat, idx) => (
                     <article
                       key={beat.id}
-                      className={`rounded-xl border p-5 transition-colors ${
+                      className={`border p-4 transition-colors sm:p-5 ${
                         beat.completed
-                          ? 'border-line-input bg-recessed  '
-                          : 'border-line bg-surface  '
+                          ? 'border-line-soft bg-recessed'
+                          : 'border-line-soft bg-surface'
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -519,10 +519,10 @@ export function PlotsView({
                                 ? 'Marcar como pendiente'
                                 : 'Marcar como escrita'
                             }
-                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border transition-colors ${
+                            className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border transition-colors ${
                               beat.completed
-                                ? 'border-accent bg-accent text-accent-on  '
-                                : 'border-[#B3A793] text-transparent hover:border-accent dark:border-[#5F5548]'
+                                ? 'border-accent bg-accent text-accent-on'
+                                : 'border-line-input text-transparent hover:border-accent'
                             }`}
                           >
                             <Check className="h-3.5 w-3.5" />
@@ -540,7 +540,7 @@ export function PlotsView({
                                 stage: e.target.value as BeatStage,
                               })
                             }
-                            className="rounded-md border border-line-input bg-transparent px-2 py-1 text-xs font-medium text-ink-muted focus:border-accent focus:outline-none"
+                            className="rounded-[2px] border border-line-input bg-recessed px-2 py-1 text-xs font-medium text-ink-muted focus:border-accent focus:outline-none"
                           >
                             {BEAT_STAGES.map((st) => (
                               <option key={st} value={st}>
@@ -575,7 +575,7 @@ export function PlotsView({
                             disabled={idx === 0}
                             onClick={() => moveBeat(activePlot, idx, -1)}
                             aria-label="Mover arriba"
-                            className="rounded p-1 text-ink-placeholder hover:bg-sub hover:text-ink disabled:opacity-30"
+                            className="rounded-[2px] p-1 text-ink-placeholder hover:bg-sub hover:text-ink disabled:opacity-30"
                           >
                             <ArrowUp className="h-3.5 w-3.5" />
                           </button>
@@ -584,7 +584,7 @@ export function PlotsView({
                             disabled={idx === activePlot.beats.length - 1}
                             onClick={() => moveBeat(activePlot, idx, 1)}
                             aria-label="Mover abajo"
-                            className="rounded p-1 text-ink-placeholder hover:bg-sub hover:text-ink disabled:opacity-30"
+                            className="rounded-[2px] p-1 text-ink-placeholder hover:bg-sub hover:text-ink disabled:opacity-30"
                           >
                             <ArrowDown className="h-3.5 w-3.5" />
                           </button>
@@ -598,7 +598,7 @@ export function PlotsView({
                               })
                             }
                             aria-label="Eliminar escena"
-                            className="rounded p-1 text-ink-placeholder hover:bg-sub hover:text-[#A23B22] dark:hover:text-[#EC8F75]"
+                            className="rounded-[2px] p-1 text-ink-placeholder hover:bg-sub hover:text-[#E0705A]"
                           >
                             <Trash2 className="h-3.5 w-3.5" />
                           </button>
@@ -614,10 +614,10 @@ export function PlotsView({
                           })
                         }
                         placeholder="Título de la escena"
-                        className={`font-display mt-3 w-full bg-transparent text-lg font-semibold focus:outline-none ${
+                        className={`font-display mt-3 w-full bg-transparent text-lg font-semibold tracking-tight focus:outline-none ${
                           beat.completed
                             ? 'text-ink-muted line-through decoration-accent/50'
-                            : 'text-ink '
+                            : 'text-ink'
                         }`}
                       />
 
@@ -630,11 +630,11 @@ export function PlotsView({
                           })
                         }
                         placeholder="¿Qué sucede en esta escena?"
-                        className="mt-2 w-full resize-none rounded-lg border border-line-soft bg-transparent p-2.5 text-sm leading-relaxed text-ink-body focus:border-accent focus:outline-none"
+                        className="mt-2 w-full resize-none rounded-[2px] border border-line-soft bg-recessed p-2.5 text-sm leading-relaxed text-ink-body focus:border-accent focus:outline-none"
                       />
 
                       <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-                        <label className="shrink-0 text-xs font-medium text-[#9A5B12] dark:text-[#ECB361]">
+                        <label className="shrink-0 text-xs font-medium text-[#8A6518] dark:text-[#D4A84F]">
                           Detalle o pista:
                         </label>
                         <input
@@ -646,7 +646,7 @@ export function PlotsView({
                             })
                           }
                           placeholder="Un objeto, frase o pista para retomar más adelante…"
-                          className="w-full rounded-md border border-line-soft bg-transparent px-2.5 py-1.5 text-xs text-ink focus:border-[#9A5B12] focus:outline-none"
+                          className="w-full rounded-[2px] border border-line-soft bg-recessed px-2.5 py-1.5 text-xs text-ink focus:border-[#D4A84F] focus:outline-none"
                         />
                       </div>
                     </article>

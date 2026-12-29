@@ -194,9 +194,9 @@ export function AchievementsView({
 
   const encouragement =
     goalPct >= 100
-      ? '¡Cumpliste tu meta de hoy!'
+      ? 'Meta diaria completada.'
       : goalPct >= 50
-      ? 'Vas a mitad de camino, sigue así.'
+      ? 'Vas a mitad de camino.'
       : todayWords > 0
       ? 'Buen comienzo, cada palabra suma.'
       : 'Anota tus primeras palabras del día.';
@@ -204,8 +204,8 @@ export function AchievementsView({
   return (
     <main className="mx-auto max-w-[1040px] px-4 pb-12 pt-5 sm:px-8 sm:pb-16 sm:pt-9">
       {/* Compact Header */}
-      <div className="mb-5 sm:mb-7">
-        <h1 className="font-display text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+      <div className="mb-5 border-b border-line pb-4 sm:mb-7">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-ink sm:text-3xl">
           Logros de escritura
         </h1>
         <p className="mt-1 text-xs text-ink-muted sm:text-sm">
@@ -213,8 +213,8 @@ export function AchievementsView({
         </p>
       </div>
 
-      {/* Friendly Daily Goal Card with Circular Progress Ring */}
-      <section className="rounded-2xl border border-line-soft bg-surface p-4 sm:p-6">
+      {/* Minimal Daily Goal Block */}
+      <section className="border border-line-soft bg-surface p-4 sm:p-6">
         <div className="flex items-center gap-4">
           <div className="relative flex h-[74px] w-[74px] shrink-0 items-center justify-center sm:h-[84px] sm:w-[84px]">
             <svg
@@ -228,7 +228,7 @@ export function AchievementsView({
                 r={ringRadius}
                 fill="none"
                 stroke="var(--bg-sub)"
-                strokeWidth="6"
+                strokeWidth="5"
               />
               <circle
                 cx="36"
@@ -236,8 +236,7 @@ export function AchievementsView({
                 r={ringRadius}
                 fill="none"
                 stroke="var(--accent)"
-                strokeWidth="6"
-                strokeLinecap="round"
+                strokeWidth="5"
                 strokeDasharray={ringCircumference}
                 strokeDashoffset={ringOffset}
                 className="transition-all duration-300"
@@ -250,7 +249,7 @@ export function AchievementsView({
 
           <div className="min-w-0 flex-1">
             <p className="text-xs text-ink-muted">Hoy has escrito</p>
-            <p className="font-display mt-0.5 text-2xl font-semibold leading-tight tabular-nums text-ink sm:text-3xl">
+            <p className="font-display mt-0.5 text-2xl font-bold leading-tight tabular-nums text-ink sm:text-3xl">
               {todayWords}{' '}
               <span className="font-sans text-xs font-normal text-ink-muted sm:text-sm">
                 / {progress.dailyGoal} palabras
@@ -262,7 +261,7 @@ export function AchievementsView({
           </div>
         </div>
 
-        {/* One-tap quick add + custom input */}
+        {/* Quick add + custom input */}
         <div className="mt-4 flex flex-col gap-2.5 border-t border-line-soft pt-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="mr-0.5 text-[11px] text-ink-muted">
@@ -273,7 +272,7 @@ export function AchievementsView({
                 key={amount}
                 type="button"
                 onClick={() => onLogWords(amount)}
-                className="font-mono min-h-[34px] rounded-lg border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium tabular-nums text-ink transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent-deep active:scale-95"
+                className="font-mono min-h-[34px] rounded-[2px] border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium tabular-nums text-ink transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent-deep active:scale-95"
               >
                 +{amount}
               </button>
@@ -289,11 +288,11 @@ export function AchievementsView({
               onChange={(e) => setManualWords(e.target.value)}
               placeholder="Otra cantidad"
               aria-label="Registrar palabras escritas hoy"
-              className="min-h-[36px] w-full flex-1 rounded-lg border border-line-input bg-recessed px-3 py-1 text-xs tabular-nums text-ink placeholder:text-ink-placeholder focus:border-accent focus:bg-surface focus:outline-none sm:w-28 sm:flex-none"
+              className="min-h-[36px] w-full flex-1 rounded-[2px] border border-line-input bg-recessed px-3 py-1 text-xs tabular-nums text-ink placeholder:text-ink-placeholder focus:border-accent focus:outline-none sm:w-28 sm:flex-none"
             />
             <button
               type="submit"
-              className="inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-lg bg-accent px-3 py-1 text-xs font-medium text-accent-on transition-colors hover:bg-accent-hover active:scale-95"
+              className="inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-[2px] bg-accent px-3 py-1 text-xs font-semibold text-accent-on transition-colors hover:bg-accent-hover active:scale-95"
             >
               <Plus className="h-3.5 w-3.5" aria-hidden="true" />
               Sumar
@@ -309,10 +308,10 @@ export function AchievementsView({
               key={g}
               type="button"
               onClick={() => onChangeDailyGoal(g)}
-              className={`font-mono rounded-md px-2 py-0.5 tabular-nums transition-colors ${
+              className={`font-mono rounded-[2px] border px-2 py-0.5 tabular-nums transition-colors ${
                 progress.dailyGoal === g
-                  ? 'bg-accent-soft font-medium text-accent-deep'
-                  : 'hover:bg-sub hover:text-ink'
+                  ? 'border-accent-border bg-accent-soft font-medium text-accent-deep'
+                  : 'border-transparent hover:bg-sub hover:text-ink'
               }`}
             >
               {g}
@@ -325,7 +324,7 @@ export function AchievementsView({
       <div
         role="group"
         aria-label="Filtrar logros"
-        className="mt-5 flex items-center gap-1.5"
+        className="mt-5 flex items-center gap-1"
       >
         {(
           [
@@ -343,7 +342,7 @@ export function AchievementsView({
               key={tab.id}
               type="button"
               onClick={() => setFilter(tab.id)}
-              className={`min-h-[34px] shrink-0 whitespace-nowrap rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
+              className={`min-h-[34px] shrink-0 whitespace-nowrap rounded-[2px] px-3 py-1 text-xs font-medium transition-colors ${
                 active
                   ? 'bg-accent text-accent-on'
                   : 'text-ink-muted hover:bg-sub hover:text-ink'
@@ -355,13 +354,13 @@ export function AchievementsView({
         })}
       </div>
 
-      {/* Compact Friendly Grid (2 cols on mobile, 4 on desktop) */}
+      {/* Compact Rectilinear Grid */}
       {filteredItems.length === 0 ? (
-        <div className="mt-4 rounded-2xl border border-dashed border-line-input bg-surface-soft px-5 py-8 text-center">
+        <div className="mt-4 border border-dashed border-line-input bg-surface-soft px-5 py-8 text-center">
           <p className="font-display text-base font-semibold text-ink">
             {filter === 'completados'
               ? 'Aún no has completado logros'
-              : '¡Completaste todos los logros!'}
+              : 'Completaste todos los logros'}
           </p>
           <p className="mt-1 text-xs text-ink-muted">
             {filter === 'completados'
@@ -370,7 +369,7 @@ export function AchievementsView({
           </p>
         </div>
       ) : (
-        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3.5 lg:grid-cols-4">
+        <div className="mt-4 grid grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-4">
           {filteredItems.map((item) => {
             const pct = Math.min(
               100,
@@ -380,7 +379,7 @@ export function AchievementsView({
             return (
               <article
                 key={item.id}
-                className={`flex flex-col rounded-2xl border p-3.5 transition-colors sm:p-4 ${
+                className={`flex flex-col border p-3.5 transition-colors sm:p-4 ${
                   item.unlocked
                     ? 'border-accent-border bg-accent-soft'
                     : 'border-line-soft bg-surface'
@@ -388,10 +387,10 @@ export function AchievementsView({
               >
                 <div className="flex items-start justify-between gap-2">
                   <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${
+                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] ${
                       item.unlocked
                         ? 'bg-accent text-accent-on'
-                        : 'bg-sub text-ink-muted'
+                        : 'bg-recessed text-ink-muted'
                     }`}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -399,14 +398,14 @@ export function AchievementsView({
                   {item.unlocked && (
                     <span
                       aria-label="Completado"
-                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-accent text-accent-on"
+                      className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[2px] bg-accent text-accent-on"
                     >
                       <Check className="h-3 w-3" aria-hidden="true" />
                     </span>
                   )}
                 </div>
 
-                <h2 className="font-display mt-2.5 text-sm font-semibold leading-snug text-ink sm:text-base">
+                <h2 className="font-display mt-3 text-sm font-semibold leading-snug text-ink sm:text-[15px]">
                   {item.title}
                 </h2>
                 <p className="mt-1 flex-1 text-[11px] leading-relaxed text-ink-muted sm:text-xs">
@@ -414,10 +413,10 @@ export function AchievementsView({
                 </p>
 
                 <div className="mt-3 flex items-center gap-2">
-                  <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-sub">
+                  <div className="h-1 flex-1 overflow-hidden bg-sub">
                     <div
                       style={{ width: `${pct}%` }}
-                      className="h-full rounded-full bg-accent transition-all duration-300"
+                      className="h-full bg-accent transition-all duration-300"
                     />
                   </div>
                   <span className="font-mono text-[10px] tabular-nums text-ink-muted sm:text-[11px]">
