@@ -373,7 +373,7 @@ export default function App() {
         <footer className="border-t border-line-soft py-5">
           <div className="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-2 px-4 text-[11px] text-ink-muted sm:px-8 sm:text-xs">
             <p className="font-display text-sm font-semibold tracking-tight text-ink">
-              Hilo Rojo
+              Historia
             </p>
             <p>Guardado automáticamente en este dispositivo.</p>
           </div>

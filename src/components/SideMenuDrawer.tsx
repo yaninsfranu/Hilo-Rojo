@@ -117,7 +117,7 @@ export function SideMenuDrawer({
         <div className="flex items-center justify-between border-b border-line-soft px-4 py-3.5 pt-safe">
           <div className="min-w-0">
             <p className="font-display text-base font-semibold leading-none tracking-tight text-ink">
-              Hilo Rojo
+              Historia
             </p>
             {activeStory && (
               <p className="mt-1.5 truncate text-[11px] text-ink-muted">

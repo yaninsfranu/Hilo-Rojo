@@ -47,7 +47,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
         <button
           type="button"
           onClick={handleClick}
-          title="Instalar Hilo Rojo"
+          title="Instalar Historia"
           className="inline-flex min-h-[34px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[2px] border border-line-input bg-recessed px-2.5 py-1 text-xs font-medium text-ink-control transition-colors hover:border-accent hover:text-accent"
         >
           <Download className="h-3.5 w-3.5" aria-hidden="true" />
@@ -73,7 +73,7 @@ export function PWAInstallButton({ variant = 'compact' }: PWAInstallButtonProps)
                   id="pwa-guide-title"
                   className="font-display text-lg font-semibold text-ink sm:text-xl"
                 >
-                  Instalar Hilo Rojo
+                  Instalar Historia
                 </h3>
                 <p className="mt-1 text-xs text-ink-muted">
                   Úsala como una app en tu pantalla de inicio, incluso sin conexión.

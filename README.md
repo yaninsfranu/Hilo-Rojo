@@ -1,4 +1,4 @@
-# Hilo Rojo — Estudio para escritores
+# Historia — Estudio para escritores
 
 Aplicación web interactiva para escritores con modo claro y oscuro, telaraña visual de personajes con hilos personalizables, organización de tramas y capítulos, filtros tipo bloc de notas y logros diarios de escritura.
 

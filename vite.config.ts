@@ -22,8 +22,8 @@ export default defineConfig(() => {
         ],
         manifest: {
           id: './',
-          name: 'Hilo Rojo — Estudio para escritores',
-          short_name: 'Hilo Rojo',
+          name: 'Historia — Estudio para escritores',
+          short_name: 'Historia',
           description:
             'Estudio literario interactivo para escritores con telaraña de personajes, tramas, capítulos y temas de color.',
           theme_color: '#0B0E14',

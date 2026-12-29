@@ -46,7 +46,7 @@ export function AppearanceSheet({
               Estilo y colores
             </h2>
             <p className="mt-1 text-xs text-ink-muted">
-              Elige el modo de luz, el acento y lleva Hilo Rojo en tu teléfono.
+              Elige el modo de luz, el acento y lleva Historia en tu teléfono.
             </p>
           </div>
           <button

@@ -9,7 +9,7 @@ interface TopBarProps {
 }
 
 const VIEW_TITLES: Record<AppView, string> = {
-  inicio: 'Hilo Rojo',
+  inicio: 'Historia',
   telarana: 'Telaraña',
   personajes: 'Personajes',
   tramas: 'Tramas',
@@ -41,7 +41,7 @@ export function TopBar({
             onClick={() => onNavigate('inicio')}
             className="font-display shrink-0 whitespace-nowrap text-[17px] font-semibold tracking-tight text-ink transition-opacity hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:text-lg"
           >
-            Hilo Rojo
+            Historia
           </button>
 
           {currentView !== 'inicio' && (

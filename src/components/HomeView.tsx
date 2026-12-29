@@ -239,7 +239,7 @@ export function HomeView({
             ) : (
               <div className="flex h-full w-full items-center justify-center p-8 text-center">
                 <p className="font-display text-xl font-semibold text-ink-muted">
-                  Hilo Rojo
+                  Historia
                 </p>
               </div>
             )}
