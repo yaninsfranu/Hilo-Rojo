@@ -1,6 +1,7 @@
 import { Story, StoryPrompt } from '../types/story';
+import heroBoardImage from '../assets/images/cozy_writer_desk_1798477746332.jpg';
 
-export const HERO_BOARD_IMAGE = '/src/assets/images/cozy_writer_desk_1798477746332.jpg';
+export const HERO_BOARD_IMAGE = heroBoardImage;
 
 // Sin historias predeterminadas: el usuario empieza con un estudio completamente limpio.
 export const SEED_STORIES: Story[] = [];
