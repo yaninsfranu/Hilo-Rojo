@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hilo Rojo — Estudio para escritores</title>
+    <meta
+      name="description"
+      content="Estudio literario interactivo para escritores: conecta personajes en una telaraña narrativa, organiza tramas principales y desarrolla cada historia con calma en modo claro u oscuro."
+    />
+    <meta property="og:title" content="Hilo Rojo — Estudio para escritores" />
+    <meta
+      property="og:description"
+      content="Conecta tus personajes como hilos sobre un tablero vivo, diseña tramas principales y escribe con claridad."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('hilo-rojo-theme');
+          if (saved === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#F2EEE5] text-[#1B1916] dark:bg-[#12110F] dark:text-[#FAF6EE] antialiased selection:bg-[#1E5B42]/15 selection:text-[#133D2B] dark:selection:bg-[#7CD0A1]/25 dark:selection:text-[#ECF5F0]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

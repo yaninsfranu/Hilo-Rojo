@@ -1,0 +1,6 @@
+{
+  "name": "Hilo Rojo",
+  "description": "Estudio literario interactivo para escritores: conecta personajes en una telaraña narrativa, organiza tramas principales y desarrolla cada historia con calma en modo claro u oscuro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
